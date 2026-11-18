@@ -7,6 +7,10 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
     <RootNamespace>SwissTypingTrainer</RootNamespace>
+    <!-- Name shown by Windows (Task Manager, file properties). The code and the
+         .exe keep the technical name SwissTypingTrainer. -->
+    <Product>tipp_</Product>
+    <AssemblyTitle>tipp_ – Zehnfingersystem für Code (Schweizer Tastatur)</AssemblyTitle>
     <!-- Icon of the .exe (Explorer, desktop shortcut, taskbar) -->
     <ApplicationIcon>Assets\tipp.ico</ApplicationIcon>
   </PropertyGroup>

@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="clr-namespace:SwissTypingTrainer.ViewModels"
         xmlns:views="clr-namespace:SwissTypingTrainer.Views"
-        Title="Swiss Typing Trainer"
+        Title="tipp_"
         Icon="pack://application:,,,/SwissTypingTrainer;component/Assets/tipp.ico"
         Height="860" Width="1150" MinHeight="560" MinWidth="820"
         WindowStartupLocation="CenterScreen"
@@ -63,8 +63,10 @@
                     <!-- Logo: the keycap icon -->
                     <Image Source="pack://application:,,,/SwissTypingTrainer;component/Assets/tipp-64.png" Width="26" Height="26" Margin="0,0,10,0"
                            RenderOptions.BitmapScalingMode="HighQuality" VerticalAlignment="Center" />
-                    <TextBlock Text="Swiss Typing Trainer" FontWeight="SemiBold" FontSize="15"
-                               VerticalAlignment="Center" Margin="0,0,28,0" />
+                    <!-- Wordmark "tipp_" with the green prompt underscore -->
+                    <TextBlock FontWeight="Bold" FontSize="19" VerticalAlignment="Center" Margin="0,-3,28,0">
+                        <Run Text="tipp" /><Run Text="_" Foreground="{DynamicResource AccentBrush}" />
+                    </TextBlock>
                     <Button Content="Lektionen" Command="{Binding ShowLessonsCommand}" Style="{StaticResource NavButton}" />
                     <Button Content="Training" Command="{Binding ShowPracticeCommand}" Style="{StaticResource NavButton}" />
                     <Button Content="Statistik" Command="{Binding ShowStatisticsCommand}" Style="{StaticResource NavButton}" />

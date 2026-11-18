@@ -1,7 +1,11 @@
-# Swiss Typing Trainer
+# tipp_
 
 Touch typing trainer for programmers, using the Swiss German keyboard layout (CH-QWERTZ).
 C# / .NET 10 / WPF.
+
+The app is called **tipp_**. In the code (project, namespace, .exe) the technical name
+`SwissTypingTrainer` is kept, and so is the data folder `%AppData%\SwissTypingTrainer\`,
+so your saved progress stays where it is.
 
 ## Start
 
