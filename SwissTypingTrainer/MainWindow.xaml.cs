@@ -1,5 +1,7 @@
-﻿using System.Windows;
+﻿using System.ComponentModel;
+using System.Windows;
 using System.Windows.Input;
+using System.Windows.Threading;
 using SwissTypingTrainer.ViewModels;
 
 namespace SwissTypingTrainer;
@@ -15,10 +17,26 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
         Loaded += (_, _) => Focus(); // the window needs keyboard focus to get TextInput
+        DataContextChanged += OnDataContextChanged;
     }
 
-    private IKeyboardInputTarget? InputTarget =>
-        (DataContext as MainViewModel)?.CurrentViewModel as IKeyboardInputTarget;
+    private MainViewModel? ViewModel => DataContext as MainViewModel;
+
+    private IKeyboardInputTarget? InputTarget => ViewModel?.CurrentViewModel as IKeyboardInputTarget;
+
+    private void OnDataContextChanged(object sender, DependencyPropertyChangedEventArgs e)
+    {
+        if (e.OldValue is INotifyPropertyChanged old) old.PropertyChanged -= OnViewModelPropertyChanged;
+        if (e.NewValue is INotifyPropertyChanged now) now.PropertyChanged += OnViewModelPropertyChanged;
+    }
+
+    // When the training screen opens, take the keyboard focus back from the
+    // lesson list (otherwise the list would still get the arrow keys etc.).
+    private void OnViewModelPropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(MainViewModel.CurrentViewModel) && InputTarget is not null)
+            Dispatcher.BeginInvoke(DispatcherPriority.Input, () => Keyboard.Focus(this));
+    }
 
     // TextInput gives us the character Windows PRODUCED (after Shift, AltGr
     // and dead keys), not the physical key. That's exactly what we need.

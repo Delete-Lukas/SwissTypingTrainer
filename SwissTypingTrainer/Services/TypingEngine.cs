@@ -103,17 +103,21 @@ public sealed class TypingEngine
     /// <summary>0.0 to 1.0, for the progress bar.</summary>
     public double Progress => (double)Position / Target.Length;
 
+    /// <summary>Positions that were typed at least once.</summary>
+    public int TriedCount => _firstTryCorrect.Count(x => x != null);
+
+    /// <summary>Positions that were right on the first try.</summary>
+    public int FirstTryCorrectCount => _firstTryCorrect.Count(x => x == true);
+
+    /// <summary>Characters that are correct right now (auto-filled indentation not counted).</summary>
+    public int CorrectCharCount => _states.Count(s => s is CharState.Correct or CharState.Corrected);
+
     /// <summary>Accuracy in percent (0-100), based on first tries.</summary>
-    public double Accuracy
-    {
-        get
-        {
-            int tried = _firstTryCorrect.Count(x => x != null);
-            if (tried == 0) return 100;
-            int correct = _firstTryCorrect.Count(x => x == true);
-            return 100.0 * correct / tried;
-        }
-    }
+    public double Accuracy => TriedCount == 0 ? 100 : 100.0 * FirstTryCorrectCount / TriedCount;
+
+    /// <summary>The numbers of this exercise, for saving and for lesson results.</summary>
+    public Models.ExerciseResult GetResult() =>
+        new(TriedCount, FirstTryCorrectCount, CorrectCharCount, Elapsed);
 
     /// <summary>
     /// Words per minute. One "word" = 5 characters (the usual definition).
@@ -125,8 +129,7 @@ public sealed class TypingEngine
         {
             double minutes = Elapsed.TotalMinutes;
             if (minutes < 1.0 / 60) return 0; // less than a second: number would be meaningless
-            int correctChars = _states.Count(s => s is CharState.Correct or CharState.Corrected);
-            return correctChars / 5.0 / minutes;
+            return CorrectCharCount / 5.0 / minutes;
         }
     }
 

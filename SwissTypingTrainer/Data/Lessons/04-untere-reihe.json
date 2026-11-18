@@ -1,0 +1,14 @@
+{
+  "number": 4,
+  "block": "A",
+  "title": "Untere Reihe: yxcvbnm",
+  "description": "Die Finger greifen schräg nach unten rechts: a→y, s→x, d→c, f→v und b, j→n und m. Die untere Reihe ist am schwierigsten, weil die Bewegung ungewohnt ist. Übe langsam und achte darauf, dass die Hand nicht wandert.",
+  "newCharacters": "yxcvbnm",
+  "exercises": [
+    { "title": "Runter und zurück", "text": "fvf jmj dcd sxs aya fbf jnj\nfvf jmj dcd sxs aya" },
+    { "title": "Untere Reihe", "text": "yxcv bnm yxcv bnm vcxy mnb\nbnm yxc mnb vcx" },
+    { "title": "Wörter", "text": "mit von bei man neben nach mein ein\nbitte wenn doch mix boxen nicht" },
+    { "title": "Sätze", "text": "ich bin ein mensch der code tippt\nmein computer kann schnell rechnen" }
+  ],
+  "drills": { "style": "letters", "count": 4, "lines": 2, "lineLength": 42, "reviewShare": 0.4 }
+}

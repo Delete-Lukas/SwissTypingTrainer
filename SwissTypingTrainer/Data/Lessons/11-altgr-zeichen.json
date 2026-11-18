@@ -1,0 +1,13 @@
+{
+  "number": 11,
+  "block": "B",
+  "title": "AltGr 2: @ # | \\",
+  "description": "Weitere AltGr-Zeichen, alle mit dem rechten Daumen auf AltGr: @ = AltGr + 2 (linker Ringfinger), # = AltGr + 3 (linker Mittelfinger), | = AltGr + 7 (rechter Zeigefinger), \\ = AltGr + < (linker kleiner Finger). Die Tilde ~ ist eine Tottaste und kommt in der nächsten Lektion.",
+  "newCharacters": "@#|\\",
+  "exercises": [
+    { "title": "Einzeln", "text": "@ # | \\ @@ ## || \\\\\n@# |\\ @# |\\ #@ \\|" },
+    { "title": "Oder-Operatoren", "text": "a || b | c; x | y || z;\n#a #b #c @d @e |f| \\g" },
+    { "title": "Pfade und Strings", "text": "@\"C:\\Temp\\a.txt\";\nflags = a | b; path = \"x\\\\y\";" }
+  ],
+  "drills": { "style": "symbols", "count": 4, "lines": 2, "lineLength": 40, "reviewShare": 0.3 }
+}

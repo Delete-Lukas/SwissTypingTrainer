@@ -10,15 +10,20 @@ namespace SwissTypingTrainer.ViewModels;
 /// <summary>
 /// The training screen: takes keyboard input, feeds it to the TypingEngine
 /// and provides the live numbers (WPM, accuracy, time, progress) for the View.
+///
+/// It runs a TrainingPlan: either a lesson (exercises in order, the lesson is
+/// passed with ≥ 95 % accuracy over all exercises) or free practice (snippets).
 /// </summary>
 public partial class TrainingViewModel : ObservableObject, IKeyboardInputTarget
 {
-    /// <summary>An exercise is passed with at least this accuracy.</summary>
+    /// <summary>A lesson is passed with at least this accuracy.</summary>
     public const double PassAccuracy = 95;
 
     private readonly KeyboardLayoutService _layout;
-    private readonly IReadOnlyList<Exercise> _exercises;
+    private readonly ProgressService _progressService;
+    private readonly TrainingPlan _plan;
     private readonly DispatcherTimer _timer;
+    private readonly Dictionary<int, ExerciseResult> _results = new(); // exercise index -> latest result
     private int _exerciseIndex;
 
     // ----- Properties the View binds to. [ObservableProperty] creates them. -----
@@ -29,7 +34,7 @@ public partial class TrainingViewModel : ObservableObject, IKeyboardInputTarget
     [ObservableProperty] private int _version;
 
     [ObservableProperty] private string _title = "";
-    [ObservableProperty] private string _exerciseCounter = "";
+    [ObservableProperty] private string _subtitle = "";
 
     // Options (they move to the settings screen in phase 6)
     [ObservableProperty] private bool _showKeyboard = true;
@@ -49,30 +54,53 @@ public partial class TrainingViewModel : ObservableObject, IKeyboardInputTarget
     [ObservableProperty] private string _nextHint = "";
     [ObservableProperty] private bool _isDeadKeyPending;
     [ObservableProperty] private bool _isPaused;
-    [ObservableProperty] private bool _isFinished;
+    [ObservableProperty] private bool _isFinished;        // current exercise done
     [ObservableProperty] private bool _passed;
     [ObservableProperty] private string _resultMessage = "";
 
-    public TrainingViewModel(KeyboardLayoutService layout, IReadOnlyList<Exercise> exercises)
+    // Lesson result (after the last exercise of a lesson)
+    [ObservableProperty] private bool _isLessonFinished;
+    [ObservableProperty] private bool _lessonPassed;
+    [ObservableProperty] private string _lessonResultMessage = "";
+    [ObservableProperty] private string _lessonStatsText = "";
+    [ObservableProperty] private bool _canGoToNextLesson;
+
+    public TrainingViewModel(KeyboardLayoutService layout, ProgressService progress, TrainingPlan plan)
     {
-        if (exercises.Count == 0)
-            throw new ArgumentException("At least one exercise is needed.", nameof(exercises));
+        if (plan.Exercises.Count == 0)
+            throw new ArgumentException("At least one exercise is needed.", nameof(plan));
 
         _layout = layout;
-        _exercises = exercises;
+        _progressService = progress;
+        _plan = plan;
         Keyboard = new KeyboardViewModel(layout);
 
         // Refreshes time and WPM 5 times per second while you type.
         _timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(200) };
         _timer.Tick += (_, _) => OnTimerTick();
 
+        Title = plan.Title;
         StartExercise();
     }
+
+    /// <summary>The user wants to go back to the lesson list.</summary>
+    public event EventHandler? BackRequested;
+
+    /// <summary>The user wants to start the next lesson.</summary>
+    public event EventHandler? NextLessonRequested;
+
+    /// <summary>The user wants to do the whole lesson again (with new drills).</summary>
+    public event EventHandler? RepeatLessonRequested;
 
     /// <summary>The on-screen keyboard with the highlighted next key.</summary>
     public KeyboardViewModel Keyboard { get; }
 
-    private Exercise CurrentExercise => _exercises[_exerciseIndex];
+    public bool IsLessonMode => _plan.Lesson is not null;
+    public bool IsFreeMode => !IsLessonMode;
+    public bool HasNextLesson => _plan.HasNextLesson;
+
+    private Exercise CurrentExercise => _plan.Exercises[_exerciseIndex];
+    private bool IsLastExercise => _exerciseIndex == _plan.Exercises.Count - 1;
 
     // ----- Commands (buttons and shortcuts) -----
 
@@ -82,14 +110,15 @@ public partial class TrainingViewModel : ObservableObject, IKeyboardInputTarget
     [RelayCommand]
     private void Next()
     {
-        _exerciseIndex = (_exerciseIndex + 1) % _exercises.Count;
+        if (IsLessonMode && IsLastExercise) return; // the lesson result screen takes over
+        _exerciseIndex = (_exerciseIndex + 1) % _plan.Exercises.Count;
         StartExercise();
     }
 
     [RelayCommand]
     private void Previous()
     {
-        _exerciseIndex = (_exerciseIndex - 1 + _exercises.Count) % _exercises.Count;
+        _exerciseIndex = (_exerciseIndex - 1 + _plan.Exercises.Count) % _plan.Exercises.Count;
         StartExercise();
     }
 
@@ -101,6 +130,15 @@ public partial class TrainingViewModel : ObservableObject, IKeyboardInputTarget
         IsPaused = Engine.IsPaused;
         RefreshStats();
     }
+
+    [RelayCommand]
+    private void BackToLessons() => BackRequested?.Invoke(this, EventArgs.Empty);
+
+    [RelayCommand]
+    private void NextLesson() => NextLessonRequested?.Invoke(this, EventArgs.Empty);
+
+    [RelayCommand]
+    private void RepeatLesson() => RepeatLessonRequested?.Invoke(this, EventArgs.Empty);
 
     // Changing these options only makes sense for a fresh start.
     partial void OnBlockOnErrorChanged(bool value) => StartExercise();
@@ -131,6 +169,9 @@ public partial class TrainingViewModel : ObservableObject, IKeyboardInputTarget
             UpdateHint(); // the keyboard now shows the second step (e.g. Space)
             return false;
         }
+
+        if (IsLessonFinished)
+            return OnKeyDownInLessonResult(key, modifiers);
 
         // AltGr is reported as Ctrl+Alt, so check that ONLY Ctrl is held.
         if (key == Key.R && modifiers == ModifierKeys.Control)
@@ -165,6 +206,26 @@ public partial class TrainingViewModel : ObservableObject, IKeyboardInputTarget
         return false;
     }
 
+    private bool OnKeyDownInLessonResult(Key key, ModifierKeys modifiers)
+    {
+        if (key == Key.Enter)
+        {
+            if (LessonPassed && HasNextLesson) NextLesson(); else RepeatLesson();
+            return true;
+        }
+        if (key == Key.R && modifiers == ModifierKeys.Control)
+        {
+            RepeatLesson();
+            return true;
+        }
+        if (key == Key.Escape)
+        {
+            BackToLessons();
+            return true;
+        }
+        return false;
+    }
+
     public void OnWindowDeactivated()
     {
         // Pause automatically when you switch to another window.
@@ -184,8 +245,7 @@ public partial class TrainingViewModel : ObservableObject, IKeyboardInputTarget
         Engine = new TypingEngine(CurrentExercise.Text, options);
         Engine.Finished += OnEngineFinished;
 
-        Title = CurrentExercise.Title;
-        ExerciseCounter = $"Übung {_exerciseIndex + 1} / {_exercises.Count}";
+        Subtitle = BuildSubtitle();
         IsFinished = false;
         IsPaused = false;
         IsDeadKeyPending = false;
@@ -195,6 +255,16 @@ public partial class TrainingViewModel : ObservableObject, IKeyboardInputTarget
         Version++;
         RefreshStats();
         UpdateHint();
+    }
+
+    private string BuildSubtitle()
+    {
+        string text = $"Übung {_exerciseIndex + 1} / {_plan.Exercises.Count}";
+        if (!string.IsNullOrEmpty(CurrentExercise.Title))
+            text += $" · {CurrentExercise.Title}";
+        if (_plan.Lesson is { NewCharacters.Length: > 0 } lesson)
+            text += $" · Neu: {string.Join(" ", lesson.NewCharacters.ToCharArray())}";
+        return text;
     }
 
     private void AfterInput()
@@ -218,15 +288,60 @@ public partial class TrainingViewModel : ObservableObject, IKeyboardInputTarget
     private void OnEngineFinished(object? sender, EventArgs e)
     {
         _timer.Stop();
-        Passed = Engine.Accuracy >= PassAccuracy;
+        var result = Engine.GetResult();
+        _results[_exerciseIndex] = result;
+        SaveExerciseResult(result);
+
+        Passed = result.Accuracy >= PassAccuracy;
         ResultMessage = Passed
-            ? $"Bestanden! Genauigkeit mindestens {PassAccuracy} %."
-            : $"Noch nicht bestanden. Ziel: {PassAccuracy} % Genauigkeit – Genauigkeit vor Tempo!";
-        IsFinished = true;
+            ? $"Sehr gut! Mindestens {PassAccuracy} % Genauigkeit."
+            : $"Unter {PassAccuracy} % – wiederhole die Übung mit Ctrl+R oder mach weiter. Genauigkeit vor Tempo!";
         IsDeadKeyPending = false;
         Version++;
         RefreshStats();
+
+        if (IsLessonMode && IsLastExercise)
+            FinishLesson();
+        else
+            IsFinished = true;
+
         UpdateHint();
+    }
+
+    private void SaveExerciseResult(ExerciseResult result)
+    {
+        _progressService.AddResult(new SessionResult
+        {
+            Date = DateTime.Now,
+            Mode = _plan.Mode,
+            LessonNumber = _plan.Lesson?.Number,
+            Title = CurrentExercise.Title,
+            Wpm = result.Wpm,
+            Accuracy = result.Accuracy,
+            DurationSeconds = result.Duration.TotalSeconds,
+            Characters = result.Tried,
+            Errors = result.Errors,
+        });
+    }
+
+    /// <summary>All exercises of the lesson are done: combine the results and save.</summary>
+    private void FinishLesson()
+    {
+        var lesson = _plan.Lesson!;
+        var total = ExerciseResult.Combine(_results.Values);
+        bool allDone = _results.Count == _plan.Exercises.Count;
+
+        LessonPassed = allDone && total.Accuracy >= PassAccuracy;
+        CanGoToNextLesson = LessonPassed && HasNextLesson;
+        _progressService.RecordLesson(lesson.Number, total.Accuracy, total.Wpm, LessonPassed);
+
+        LessonStatsText = $"{total.Accuracy:0.0} % Genauigkeit  ·  {total.Wpm:0} WPM  ·  {total.Errors} Fehler";
+        LessonResultMessage = LessonPassed
+            ? HasNextLesson ? "Lektion bestanden! Die nächste Lektion ist freigeschaltet." : "Lektion bestanden!"
+            : $"Noch nicht bestanden – du brauchst mindestens {PassAccuracy} % Genauigkeit. Lieber langsamer und sauber tippen.";
+
+        IsFinished = true;
+        IsLessonFinished = true;
     }
 
     private void RefreshStats()

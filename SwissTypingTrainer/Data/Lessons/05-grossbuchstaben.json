@@ -1,0 +1,14 @@
+{
+  "number": 5,
+  "block": "A",
+  "title": "Grossbuchstaben mit Shift",
+  "description": "Shift drückst du immer mit dem kleinen Finger der ANDEREN Hand: Für ein grosses A (linke Hand) hält der rechte kleine Finger die rechte Shift-Taste. Für ein grosses J (rechte Hand) hält der linke kleine Finger die linke Shift-Taste. Shift zuerst drücken, dann den Buchstaben, dann beide loslassen. Die Tastatur unten zeigt dir die richtige Shift-Taste in Gelb.",
+  "newCharacters": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+  "exercises": [
+    { "title": "Linke Hand, rechte Shift", "text": "Aa Ss Dd Ff Gg Qq Ww Ee Rr Tt\nYy Xx Cc Vv Bb" },
+    { "title": "Rechte Hand, linke Shift", "text": "Jj Kk Ll Hh Zz Uu Ii Oo Pp\nNn Mm Jj Kk Ll" },
+    { "title": "Orte", "text": "Bern Zürich Genf Basel Luzern Thun\nWinterthur Chur Aarau Sion" },
+    { "title": "Wörter aus C#", "text": "Console String List Main Program\nTask Item Count Value Name" }
+  ],
+  "drills": { "style": "capitals", "count": 4, "lines": 2, "lineLength": 42 }
+}

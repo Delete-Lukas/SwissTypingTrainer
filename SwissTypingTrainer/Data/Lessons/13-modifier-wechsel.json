@@ -1,0 +1,14 @@
+{
+  "number": 13,
+  "block": "B",
+  "title": "Wechsel zwischen Modifiern",
+  "description": "Im echten Code wechselst du ständig zwischen Shift und AltGr: () braucht Shift, {} braucht AltGr. Diese Lektion trainiert genau diese Wechsel. Lass beim Wechsel die erste Zusatztaste ganz los, bevor du die nächste drückst – sonst entstehen falsche Zeichen.",
+  "newCharacters": "",
+  "exercises": [
+    { "title": "Runde und geschweifte", "text": "(){} (){} (){} (){}\n{}() {}() {}() {}()" },
+    { "title": "Eckige und runde", "text": "[]() []() []() []()\n<>{} <>{} <>{} <>{}" },
+    { "title": "Strings", "text": "\"\"; \"\"; \"\"; \"\";\n@\"\\\" @\"\\\" @\"\\\"" },
+    { "title": "Verschachtelt", "text": "({[]}) [({})] {[()]}\na[i](x){y} f(a[0]){};" }
+  ],
+  "drills": { "style": "symbols", "count": 4, "lines": 2, "lineLength": 40, "reviewShare": 0.5 }
+}

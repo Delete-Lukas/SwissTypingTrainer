@@ -8,9 +8,69 @@ namespace SwissTypingTrainer.Tests;
 /// <summary>Tests the keyboard handling of the training screen (without opening a window).</summary>
 public class TrainingViewModelTests
 {
-    private static TrainingViewModel Create(params string[] texts) =>
-        new(new KeyboardLayoutService(),
-            texts.Select((t, i) => new Exercise { Title = $"Test {i}", Text = t }).ToList());
+    private readonly ProgressService _progress = TestHelpers.CreateTempProgress();
+
+    private TrainingViewModel Create(params string[] texts) =>
+        new(new KeyboardLayoutService(), _progress, new TrainingPlan
+        {
+            Title = "Test",
+            Exercises = texts.Select((t, i) => new Exercise { Title = $"Test {i}", Text = t }).ToList(),
+        });
+
+    private TrainingViewModel CreateLesson(int number, params string[] texts) =>
+        new(new KeyboardLayoutService(), _progress, new TrainingPlan
+        {
+            Title = "Lektion",
+            Exercises = texts.Select(t => new Exercise { Title = "", Text = t }).ToList(),
+            Lesson = new Lesson { Number = number, Title = "Test" },
+            HasNextLesson = true,
+        });
+
+    [Fact]
+    public void Lesson_is_passed_after_all_exercises_with_enough_accuracy()
+    {
+        var vm = CreateLesson(1, "ab", "cd");
+        vm.OnTextInput("ab");
+        Assert.True(vm.IsFinished);
+        Assert.False(vm.IsLessonFinished);
+
+        vm.OnKeyDown(Key.Enter, ModifierKeys.None, false); // next exercise
+        vm.OnTextInput("cd");
+
+        Assert.True(vm.IsLessonFinished);
+        Assert.True(vm.LessonPassed);
+        Assert.True(vm.CanGoToNextLesson);
+        Assert.True(_progress.IsPassed(1));
+        Assert.Equal(2, _progress.Data.History.Count);
+    }
+
+    [Fact]
+    public void Lesson_with_too_many_errors_is_not_passed()
+    {
+        var vm = CreateLesson(2, "abcdefghij");
+        vm.OnTextInput("xbcdefghij"); // 90 %
+
+        Assert.True(vm.IsLessonFinished);
+        Assert.False(vm.LessonPassed);
+        Assert.False(_progress.IsPassed(2));
+        Assert.Equal(1, _progress.GetLessonProgress(2)!.Attempts);
+    }
+
+    [Fact]
+    public void Lesson_result_keys_go_to_next_lesson_or_back()
+    {
+        var vm = CreateLesson(1, "a");
+        bool next = false, back = false;
+        vm.NextLessonRequested += (_, _) => next = true;
+        vm.BackRequested += (_, _) => back = true;
+        vm.OnTextInput("a");
+
+        vm.OnKeyDown(Key.Enter, ModifierKeys.None, false);
+        vm.OnKeyDown(Key.Escape, ModifierKeys.None, false);
+
+        Assert.True(next);
+        Assert.True(back);
+    }
 
     [Fact]
     public void Text_input_goes_to_the_engine()

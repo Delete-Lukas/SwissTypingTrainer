@@ -1,0 +1,13 @@
+{
+  "number": 12,
+  "block": "B",
+  "title": "Tottasten im Code: ^ ` ~ ´",
+  "description": "Tottasten erzeugen zuerst nichts – sie warten auf die nächste Taste, um z. B. ê oder ñ zu bilden. Im Code brauchst du sie aber allein: Drücke die Tottaste und danach die LEERTASTE, dann erscheint das Zeichen. ^ = Taste rechts neben dem ' (XOR), ` = Shift + ^ (Backtick in Markdown), ~ = AltGr + ^ (bitweises NICHT), ´ = AltGr + '. Vor einem Buchstaben ist die Leertaste Pflicht: ` und dann a ergibt sonst à statt `a. Folgt ein Zeichen, das sich nicht verbinden lässt (z. B. ^=), erscheinen beide Zeichen – das ist auch korrekt.",
+  "newCharacters": "^`~´",
+  "exercises": [
+    { "title": "Tottaste + Leertaste", "text": "^ ^ ^ ~ ~ ~ ` ` ` ´ ´ ´\n^ ~ ` ´ ^ ~ ` ´" },
+    { "title": "XOR und NICHT", "text": "a ^ b ^ c ^ d\nx = ~y; z = a ^ b;" },
+    { "title": "Backticks", "text": "`a` `b` `c` `x` `y`\n~x ^ ~y; a ^= b;" }
+  ],
+  "drills": { "style": "symbols", "count": 4, "lines": 2, "lineLength": 36, "reviewShare": 0.3 }
+}

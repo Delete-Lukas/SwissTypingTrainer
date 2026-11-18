@@ -1,0 +1,14 @@
+{
+  "number": 10,
+  "block": "B",
+  "title": "AltGr 1: { } [ ]",
+  "description": "Geschweifte und eckige Klammern brauchst du in C# ständig. Sie liegen auf der AltGr-Ebene: [ = AltGr + ü, ] = AltGr + ¨, { = AltGr + ä, } = AltGr + $. AltGr drückst du mit dem rechten Daumen, die Taste selbst mit dem rechten kleinen Finger. Tipp: Der Daumen bleibt auf AltGr, während der kleine Finger zwischen ü, ¨, ä und $ wechselt.",
+  "newCharacters": "{}[]",
+  "exercises": [
+    { "title": "Einzeln", "text": "{ } [ ] {} [] {} []\n{[]} [{}] {[]} [{}]" },
+    { "title": "Arrays", "text": "a[0] = b[1]; c[i] = d[j];\nvar m = new[] { 1, 2, 3 };" },
+    { "title": "Blöcke", "text": "if (x) { y(); }\nwhile (a) { b[i]; }" },
+    { "title": "JSON", "text": "{ \"a\": [1, 2], \"b\": {} }\n[{ \"x\": 1 }, { \"y\": [] }]" }
+  ],
+  "drills": { "style": "symbols", "count": 4, "lines": 2, "lineLength": 40, "reviewShare": 0.3 }
+}

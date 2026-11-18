@@ -1,0 +1,13 @@
+{
+  "number": 8,
+  "block": "B",
+  "title": "Shift-Symbole 1: ; : _ > ! ?",
+  "description": "Diese Symbole liegen auf der Shift-Ebene: ; (Shift + Komma), : (Shift + Punkt), _ (Shift + Minus), > (Shift + <), ! (Shift + ¨ neben dem ü) und ? (Shift + Apostroph). Denk an die Gegenhand-Regel: Für ; : _ ! ? hält der LINKE kleine Finger Shift, für > der RECHTE.",
+  "newCharacters": ";:_>!?",
+  "exercises": [
+    { "title": "Einzeln", "text": ";; :: __ >> !! ??\n;: _> !? ;: _> !?" },
+    { "title": "Mit Buchstaben", "text": "a; b; c: d_e f>g !h ?i\nx > y; a < b; !ok?" },
+    { "title": "Code-Stil", "text": "my_var: 1; is_ok!; a?b:c;\nx_1; y_2; z_3: a > b ? a : b;" }
+  ],
+  "drills": { "style": "symbols", "count": 4, "lines": 2, "lineLength": 40, "reviewShare": 0.3 }
+}

@@ -46,12 +46,16 @@
                 <CheckBox Content="Leerzeichen zeigen" IsChecked="{Binding ShowWhitespace}" />
                 <CheckBox Content="Bei Fehler stoppen" IsChecked="{Binding BlockOnError}" />
                 <CheckBox Content="Auto-Einrückung" IsChecked="{Binding AutoIndent}" />
-                <Button Content="◀" Command="{Binding PreviousCommand}" ToolTip="Vorherige Übung" Margin="24,0,0,0" />
-                <Button Content="▶" Command="{Binding NextCommand}" ToolTip="Nächste Übung" />
+                <!-- Free choice of exercises only outside lessons -->
+                <StackPanel Orientation="Horizontal" Margin="16,0,0,0"
+                            Visibility="{Binding IsFreeMode, Converter={StaticResource BoolToVisibility}}">
+                    <Button Content="◀" Command="{Binding PreviousCommand}" ToolTip="Vorherige Übung" />
+                    <Button Content="▶" Command="{Binding NextCommand}" ToolTip="Nächste Übung" />
+                </StackPanel>
             </StackPanel>
             <StackPanel>
-                <TextBlock Text="{Binding Title}" FontSize="22" FontWeight="SemiBold" />
-                <TextBlock Text="{Binding ExerciseCounter}" Foreground="{DynamicResource MutedTextBrush}" />
+                <TextBlock Text="{Binding Title}" FontSize="22" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                <TextBlock Text="{Binding Subtitle}" Foreground="{DynamicResource MutedTextBrush}" TextTrimming="CharacterEllipsis" />
             </StackPanel>
         </DockPanel>
 
@@ -130,6 +134,36 @@
                     </StackPanel>
                 </StackPanel>
             </Border>
+
+            <!-- Lesson result (on top of the exercise result) -->
+            <Border Background="{DynamicResource SurfaceBrush}" CornerRadius="10"
+                    Visibility="{Binding IsLessonFinished, Converter={StaticResource BoolToVisibility}}">
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="640">
+                    <TextBlock Text="Lektion beendet" FontSize="32" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                    <TextBlock Text="{Binding LessonResultMessage}" FontSize="16" HorizontalAlignment="Center"
+                               TextWrapping="Wrap" TextAlignment="Center" Margin="0,8,0,20">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Foreground" Value="{DynamicResource CorrectedBrush}" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding LessonPassed}" Value="True">
+                                        <Setter Property="Foreground" Value="{DynamicResource CorrectBrush}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                    <TextBlock Text="{Binding LessonStatsText}" HorizontalAlignment="Center"
+                               FontFamily="{DynamicResource CodeFont}" FontSize="18" />
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,24,0,0">
+                        <Button Content="Zur Übersicht (Esc)" Command="{Binding BackToLessonsCommand}" />
+                        <Button Content="Lektion wiederholen (Ctrl+R)" Command="{Binding RepeatLessonCommand}" />
+                        <Button Content="Nächste Lektion (Enter)" Command="{Binding NextLessonCommand}"
+                                Style="{DynamicResource AccentButtonStyle}"
+                                Visibility="{Binding CanGoToNextLesson, Converter={StaticResource BoolToVisibility}}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
         </Grid>
 
         <!-- How to type the next character -->
@@ -149,6 +183,6 @@
         </Border>
 
         <TextBlock Grid.Row="6" Margin="0,12,0,0" Foreground="{DynamicResource MutedTextBrush}" FontSize="12"
-                   Text="Esc = Pause  ·  Ctrl+R = Neustart  ·  Enter am Ende = nächste Übung" />
+                   Text="Esc = Pause  ·  Ctrl+R = Übung neu starten  ·  Enter am Ende = weiter" />
     </Grid>
 </UserControl>

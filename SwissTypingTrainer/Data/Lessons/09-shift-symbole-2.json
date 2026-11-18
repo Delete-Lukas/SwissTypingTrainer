@@ -1,0 +1,14 @@
+{
+  "number": 9,
+  "block": "B",
+  "title": "Shift-Symbole 2: + \" * % & / ( ) =",
+  "description": "Die Zahlenreihe mit Shift: + (Shift+1), \" (Shift+2), * (Shift+3), % (Shift+5), & (Shift+6), / (Shift+7), ( (Shift+8), ) (Shift+9), = (Shift+0). Für + \" * % hält der RECHTE kleine Finger Shift (die Taste ist links), für & / ( ) = der LINKE. Klammern sind im Code überall – übe sie besonders sauber.",
+  "newCharacters": "+\"*%&/()=",
+  "exercises": [
+    { "title": "Einzeln", "text": "++ \"\" ** %% && // (( )) ==\n() () \"\" += *= /= %=" },
+    { "title": "Rechnen", "text": "(a + b) * c / d = e\na % 2 == 0 && b / 3" },
+    { "title": "Funktionen", "text": "f(x) = (x + 1) * (x - 1);\n\"a\" + \"b\" = \"ab\"" },
+    { "title": "Strings", "text": "x = \"text\"; y = \"%d\";\nz = (a & b) / (c + d);" }
+  ],
+  "drills": { "style": "symbols", "count": 4, "lines": 2, "lineLength": 40, "reviewShare": 0.3 }
+}

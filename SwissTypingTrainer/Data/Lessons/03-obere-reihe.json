@@ -1,0 +1,14 @@
+{
+  "number": 3,
+  "block": "A",
+  "title": "Obere Reihe: qwertzuiopü",
+  "description": "Jeder Finger greift schräg nach oben links zu seiner Taste in der oberen Reihe: a→q, s→w, d→e, f→r und t, j→z und u, k→i, l→o, ö→p und ü. Achtung: Auf der Schweizer Tastatur liegt Z oben und Y unten (QWERTZ). Nach jeder Taste zurück auf die Grundreihe.",
+  "newCharacters": "qwertzuiopü",
+  "exercises": [
+    { "title": "Hoch und zurück", "text": "frf juj ded kik sws lol aqa öpö\nftf jzj öüö frf juj" },
+    { "title": "Obere Reihe", "text": "qwert zuiop qwert zuiopü\ntrewq poiuz ewq üpo" },
+    { "title": "Wörter", "text": "der die das wer wo was ist es sie\ner zu tor rot gut quer jetzt ruhig" },
+    { "title": "Mit ü", "text": "über für tür würde früh kühl\ngrüss prüfe frühe tür über" }
+  ],
+  "drills": { "style": "letters", "count": 4, "lines": 2, "lineLength": 42, "reviewShare": 0.4 }
+}

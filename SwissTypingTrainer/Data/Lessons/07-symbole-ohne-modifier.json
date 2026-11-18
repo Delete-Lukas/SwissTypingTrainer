@@ -1,0 +1,13 @@
+{
+  "number": 7,
+  "block": "B",
+  "title": "Symbole ohne Modifier: , . - ' < $",
+  "description": "Ab jetzt geht es um Code! Diese Symbole brauchen keine Zusatztaste: Komma (rechter Mittelfinger), Punkt (rechter Ringfinger), Minus (rechter kleiner Finger), Apostroph ' (rechter kleiner Finger, oben neben der 0), < (linker kleiner Finger, neben dem Y) und $ (rechter kleiner Finger, neben dem ä). Ab dieser Lektion besteht jede Übung zu mindestens 40 % aus Symbolen.",
+  "newCharacters": ",.-'<$",
+  "exercises": [
+    { "title": "Einzeln", "text": ", , . . - - ' ' < < $ $\n,. -' <$ ,. -' <$" },
+    { "title": "Mit Buchstaben", "text": "a, b, c. d - e $f 'x' <y\n$a.b $c.d 'e' 'f' <g <h" },
+    { "title": "Zahlen und Symbole", "text": "1,5 - 2,5 - 3,5. $10 -$20 'ok'\na-b-c x.y.z 'a' 'b' <<<" }
+  ],
+  "drills": { "style": "symbols", "count": 4, "lines": 2, "lineLength": 40, "reviewShare": 0 }
+}

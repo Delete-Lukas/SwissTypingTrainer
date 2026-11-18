@@ -1,0 +1,13 @@
+{
+  "number": 6,
+  "block": "A",
+  "title": "Zahlen 0–9",
+  "description": "Die Zahlenreihe ist weit weg – strecke den Finger, die Hand bleibt möglichst liegen. Links: 1 kleiner Finger, 2 Ringfinger, 3 Mittelfinger, 4 und 5 Zeigefinger. Rechts: 6 und 7 Zeigefinger, 8 Mittelfinger, 9 Ringfinger, 0 kleiner Finger. Merke: Die 6 gehört zur rechten Hand.",
+  "newCharacters": "1234567890",
+  "exercises": [
+    { "title": "Einzeln", "text": "1 2 3 4 5 6 7 8 9 0\n0 9 8 7 6 5 4 3 2 1" },
+    { "title": "Gruppen", "text": "12 34 56 78 90 21 43 65 87 09\n2026 1291 8001 3000 4096" },
+    { "title": "Zahlen im Code", "text": "int 42 x 7 y 365 z 1024 max 100\nage 18 port 8080 size 256" }
+  ],
+  "drills": { "style": "numbers", "count": 4, "lines": 2, "lineLength": 40 }
+}
