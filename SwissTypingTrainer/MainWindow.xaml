@@ -51,8 +51,10 @@
             <DockPanel>
                 <!-- Daily goal and streak (right side) -->
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
-                    <StackPanel Margin="0,0,20,0" VerticalAlignment="Center">
-                        <TextBlock Text="{Binding DailyGoalText}" FontSize="12" />
+                    <!-- Fixed width: a full Fluent ProgressBar would otherwise take all the space
+                         and push the navigation buttons out of the window. -->
+                    <StackPanel Width="190" Margin="0,0,20,0" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding DailyGoalText}" FontSize="12" TextTrimming="CharacterEllipsis" />
                         <ProgressBar Value="{Binding DailyGoalProgress, Mode=OneWay}" Maximum="1" Height="4" Margin="0,4,0,0" />
                     </StackPanel>
                     <TextBlock Text="{Binding StreakText}" FontSize="12" VerticalAlignment="Center"
