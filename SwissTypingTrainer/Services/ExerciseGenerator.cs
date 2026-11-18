@@ -75,6 +75,7 @@ public sealed class ExerciseGenerator
         {
             string token = settings.Style switch
             {
+                "tokens" => TokenItem(settings.Tokens, reviewChars, settings.ReviewShare),
                 "capitals" => CapitalWord(newChars, reviewChars),
                 "numbers" => NumberToken(newChars, reviewChars),
                 "symbols" => SymbolToken(newChars, reviewChars, settings.ReviewShare),
@@ -84,6 +85,52 @@ public sealed class ExerciseGenerator
             line.Append(token);
         }
         return line.ToString();
+    }
+
+    /// <summary>Placeholder in token patterns, replaced by a short random name.</summary>
+    public const char Placeholder = '¤';
+
+    /// <summary>
+    /// One code pattern from the list ("¤ == ¤" -> "x == b"), or sometimes a
+    /// symbol group from earlier lessons (spaced repetition).
+    /// </summary>
+    private string TokenItem(IReadOnlyList<string> tokens, string reviewChars, double reviewShare)
+    {
+        if (tokens.Count == 0 || (reviewChars.Length > 0 && _random.NextDouble() < reviewShare))
+            return SymbolToken(reviewChars.Length > 0 ? reviewChars : "()", "", 0);
+        return FillPlaceholders(tokens[_random.Next(tokens.Count)]);
+    }
+
+    /// <summary>Replaces every ¤ with a random short name.</summary>
+    public string FillPlaceholders(string pattern)
+    {
+        var sb = new StringBuilder(pattern.Length);
+        foreach (char c in pattern)
+            sb.Append(c == Placeholder ? PickFrom(CodeLetters) : c);
+        return sb.ToString();
+    }
+
+    /// <summary>
+    /// Random code snippets joined by line breaks, at least minLength characters
+    /// (for timed tests: there must be more text than anyone can type in time).
+    /// </summary>
+    public string CreateSnippetText(IReadOnlyList<string> snippets, int minLength)
+    {
+        if (snippets.Count == 0)
+            throw new ArgumentException("No snippets available.");
+
+        var parts = new List<string>();
+        int length = 0;
+        string? last = null;
+        while (length < minLength)
+        {
+            string next = snippets[_random.Next(snippets.Count)];
+            if (next == last && snippets.Count > 1) continue; // no direct repeats
+            parts.Add(next);
+            length += next.Length + 1;
+            last = next;
+        }
+        return string.Join("\n", parts);
     }
 
     /// <summary>A pseudo-word like "fjdk" from new and review letters.</summary>

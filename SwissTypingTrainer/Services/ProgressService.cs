@@ -51,6 +51,36 @@ public sealed class ProgressService
         Save();
     }
 
+    // ------------------------------------------------------------------
+    // Daily goal and streak
+    // ------------------------------------------------------------------
+
+    /// <summary>Minutes practised on one day (sum of all finished exercises).</summary>
+    public double GetMinutesOn(DateTime day) =>
+        Data.History.Where(h => h.Date.Date == day.Date).Sum(h => h.DurationSeconds) / 60;
+
+    /// <summary>
+    /// Number of days in a row on which you reached the daily goal. Today only
+    /// counts once the goal is reached, so the streak isn't "broken" in the morning.
+    /// </summary>
+    public int GetStreak(double goalMinutes, DateTime today)
+    {
+        var minutesPerDay = Data.History
+            .GroupBy(h => h.Date.Date)
+            .ToDictionary(g => g.Key, g => g.Sum(h => h.DurationSeconds) / 60);
+        bool Reached(DateTime day) => minutesPerDay.GetValueOrDefault(day) >= goalMinutes;
+
+        var day = today.Date;
+        if (!Reached(day)) day = day.AddDays(-1); // today still in progress
+        int streak = 0;
+        while (Reached(day))
+        {
+            streak++;
+            day = day.AddDays(-1);
+        }
+        return streak;
+    }
+
     private ProgressData Load()
     {
         if (!File.Exists(_file))

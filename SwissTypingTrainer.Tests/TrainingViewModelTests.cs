@@ -10,16 +10,17 @@ public class TrainingViewModelTests
 {
     private readonly ProgressService _progress = TestHelpers.CreateTempProgress();
     private readonly StatsService _stats = TestHelpers.CreateTempStats();
+    private readonly SettingsService _settings = new(TestHelpers.CreateTempFolder());
 
     private TrainingViewModel Create(params string[] texts) =>
-        new(new KeyboardLayoutService(), _progress, _stats, new TrainingPlan
+        new(new KeyboardLayoutService(), _progress, _stats, _settings, new TrainingPlan
         {
             Title = "Test",
             Exercises = texts.Select((t, i) => new Exercise { Title = $"Test {i}", Text = t }).ToList(),
         });
 
     private TrainingViewModel CreateLesson(int number, params string[] texts) =>
-        new(new KeyboardLayoutService(), _progress, _stats, new TrainingPlan
+        new(new KeyboardLayoutService(), _progress, _stats, _settings, new TrainingPlan
         {
             Title = "Lektion",
             Exercises = texts.Select(t => new Exercise { Title = "", Text = t }).ToList(),

@@ -1,0 +1,18 @@
+{
+  "number": 16,
+  "block": "C",
+  "title": "C#-Spezialitäten: => ?. ?? ??= :: -> // /* */ $\"\" @\"\"",
+  "description": "Typische C#-Kombinationen: => (Lambda, Shift+0 dann Shift+<), ?. und ?? (Null-Prüfungen, ? ist Shift+'), ::, -> sowie Kommentare // und /* */. $\"...\" ist ein String mit Platzhaltern {x}, @\"...\" ein String, in dem \\ normal bleibt (Pfade!). Bei => wechselst du von LINKER Shift (=) zu RECHTER Shift (>).",
+  "newCharacters": "",
+  "exercises": [
+    { "title": "Operatoren", "text": "=> ?. ?? ??= :: -> // /* */\n$\"\" @\"\" => ?? ?. ??= //" },
+    { "title": "Lambdas und Null", "text": "x => x * 2; a?.b ?? c;\nv ??= new(); // ok" },
+    { "title": "Strings", "text": "s = $\"{a}:{b}\"; p = @\"C:\\x\";\nt = $\"{i + 1}/{n}\"; u = @\"\\\\\";" },
+    { "title": "Kommentare", "text": "/* a */ b = c?.d ?? e;\nglobal::System; p->x; // !" }
+  ],
+  "drills": {
+    "style": "tokens",
+    "count": 4, "lines": 2, "lineLength": 40, "reviewShare": 0.2,
+    "tokens": [ "¤ => ¤", "¤?.¤", "¤ ?? ¤", "¤ ??= ¤", "¤::¤", "¤->¤", "// ¤", "/* ¤ */", "$\"{¤}\"", "@\"¤\\¤\"" ]
+  }
+}

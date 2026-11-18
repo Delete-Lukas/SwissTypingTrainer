@@ -1,0 +1,15 @@
+{
+  "number": 24,
+  "block": "E",
+  "title": "Schweizer Text: ü ö ä è é à",
+  "description": "Kommentare und Strings schreibst du oft auf Deutsch. ü ö ä liegen direkt neben der Grundreihe (rechter kleiner Finger), è é à sind Shift + ü / ö / ä. Grossbuchstaben Ä Ö Ü haben auf der Schweizer Tastatur keine eigene Taste: Drücke zuerst die Tottaste ¨ (rechts neben dem ü), dann Shift + A / O / U. Ein ß gibt es nicht – in der Schweiz schreibt man ss.",
+  "newCharacters": "üöäèéàÄÖÜ",
+  "exercises": [
+    { "title": "Umlaute", "text": "ü ö ä è é à ü ö ä è é à\nÜ Ä Ö Ü Ä Ö" },
+    { "title": "Kommentare", "text": "// Prüfe, ob die Eingabe gültig ist.\n// Ändere nur, wenn es nötig ist." },
+    { "title": "Strings", "text": "Console.WriteLine(\"Grüezi mitenand!\");\nvar msg = $\"Übung {n} läuft...\";" },
+    { "title": "Französisch", "text": "// Café à la carte, Crème, Genève\nstring s = \"Zürich, Bümpliz, Sèvres\";" },
+    { "title": "Sätze", "text": "Öffne die Datei, wähle die Grösse\nund prüfe die Überschrift." }
+  ],
+  "drills": { "style": "letters", "count": 3, "lines": 2, "lineLength": 40, "reviewShare": 0.6 }
+}

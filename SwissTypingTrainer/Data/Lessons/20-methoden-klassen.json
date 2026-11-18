@@ -1,0 +1,14 @@
+{
+  "number": 20,
+  "block": "D",
+  "title": "Methoden, Klassen, Properties",
+  "description": "Methoden, Properties mit { get; set; } und Konstruktoren. Hier wechseln geschweifte Klammern (AltGr) und Semikolons (Shift) sehr schnell ab – genau das hast du in Lektion 13 geübt. Lass AltGr los, bevor du Shift drückst.",
+  "newCharacters": "",
+  "exercises": [
+    { "title": "Properties", "text": "int A { get; set; }\nint[] B { get; } = [];" },
+    { "title": "Konstruktor", "text": "public P(int x) { _x = x; }\npublic P() : this(0) { }" },
+    { "title": "Kurze Methoden", "text": "int Sq(int x) => x * x;\nbool Ok() => !_e;\nvoid L(string m) => W($\"[{m}]\");" },
+    { "title": "Bedingter Ausdruck", "text": "int M(int a, int b) => a > b ? a : b;\nint N(int[] v) => v?.Length ?? 0;" }
+  ],
+  "drills": { "style": "symbols", "count": 2, "lines": 2, "lineLength": 40, "reviewShare": 1 }
+}

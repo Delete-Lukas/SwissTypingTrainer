@@ -1,0 +1,93 @@
+<UserControl x:Class="SwissTypingTrainer.Views.PracticeView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- DataContext: PracticeViewModel -->
+
+    <UserControl.Resources>
+        <Style x:Key="Card" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="Padding" Value="22,18" />
+            <Setter Property="Margin" Value="0,0,16,16" />
+        </Style>
+        <Style x:Key="CardTitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style x:Key="CardText" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="Margin" Value="0,6,0,16" />
+        </Style>
+        <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="Padding" Value="16,7" />
+            <Setter Property="Margin" Value="0,0,8,0" />
+        </Style>
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+        <StackPanel Margin="28,20,12,20">
+            <TextBlock Text="Training" FontSize="22" FontWeight="SemiBold" />
+            <TextBlock Text="Freies Üben neben dem Kurs." Foreground="{DynamicResource MutedTextBrush}" Margin="0,4,0,20" />
+
+            <UniformGrid Columns="2">
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Symbol-Sprint" Style="{StaticResource CardTitle}" />
+                        <TextBlock Style="{StaticResource CardText}"
+                                   Text="1 Minute nur Symbole und Operatoren: == != => ?? {} [] … So schnell du kannst, ohne Fehler." />
+                        <StackPanel Orientation="Horizontal">
+                            <Button Content="Sprint starten" Command="{Binding StartSprintCommand}" Style="{DynamicResource AccentButtonStyle}" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Zeittest" Style="{StaticResource CardTitle}" />
+                        <TextBlock Style="{StaticResource CardText}"
+                                   Text="Zufällige Code-Snippets gegen die Uhr. Am Ende siehst du WPM und Genauigkeit." />
+                        <StackPanel Orientation="Horizontal">
+                            <Button Content="1 Minute" Command="{Binding StartTimedTestCommand}" CommandParameter="1" />
+                            <Button Content="3 Minuten" Command="{Binding StartTimedTestCommand}" CommandParameter="3" />
+                            <Button Content="5 Minuten" Command="{Binding StartTimedTestCommand}" CommandParameter="5" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Code-Modus" Style="{StaticResource CardTitle}" />
+                        <TextBlock Style="{StaticResource CardText}"
+                                   Text="Eigenen Code einfügen oder eine .cs-Datei aus deinen Projekten laden und abtippen." />
+                        <StackPanel Orientation="Horizontal">
+                            <Button Content="Code-Modus öffnen" Command="{Binding OpenCodeModeCommand}" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Code-Snippets" Style="{StaticResource CardTitle}" />
+                        <TextBlock Style="{StaticResource CardText}"
+                                   Text="Alle Snippets aus Data/Snippets in Ruhe üben, ohne Zeitlimit. Mit ◀ ▶ blätterst du." />
+                        <StackPanel Orientation="Horizontal">
+                            <Button Content="Snippets üben" Command="{Binding StartSnippetsCommand}" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Schwachstellen" Style="{StaticResource CardTitle}" />
+                        <TextBlock Style="{StaticResource CardText}" Text="{Binding WeakSpotsInfo}" />
+                        <StackPanel Orientation="Horizontal">
+                            <Button Content="Schwachstellen trainieren" Command="{Binding StartWeakSpotsCommand}" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

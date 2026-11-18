@@ -1,0 +1,15 @@
+{
+  "number": 21,
+  "block": "D",
+  "title": "Collections, LINQ, Lambdas",
+  "description": "LINQ-Ketten bestehen aus Punkten, Klammern und Lambdas: list.Where(x => x > 0).Select(x => x * 2). Das => tippst du als = (linke Shift) und > (rechte Shift). Nach dem Punkt folgt fast immer ein Grossbuchstabe – Shift mit der Gegenhand!",
+  "newCharacters": "",
+  "exercises": [
+    { "title": "Where und Select", "text": "list.Where(x => x > 0).Select(x => x * 2);" },
+    { "title": "Summe", "text": "var s = a.Sum(x => x * x);\nvar m = a.Max(x => x[0]);" },
+    { "title": "Func", "text": "Func<int, int> f = x => x + 1;\nvar g = (int a, int b) => a * b;" },
+    { "title": "Null und Sortieren", "text": "a.OrderBy(x => x.N).First()?.N ?? 0;" },
+    { "title": "Muster", "text": "xs.Any(x => x is > 0 and < 9);\nys.All(y => y != null && y.Ok);" }
+  ],
+  "drills": { "style": "symbols", "count": 2, "lines": 2, "lineLength": 40, "reviewShare": 1 }
+}

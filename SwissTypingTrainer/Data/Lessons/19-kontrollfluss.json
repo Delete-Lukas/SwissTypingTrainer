@@ -1,0 +1,15 @@
+{
+  "number": 19,
+  "block": "D",
+  "title": "Kontrollfluss: if, switch, for, foreach, while",
+  "description": "Bedingungen und Schleifen. Neu ist der Zeilenumbruch mitten in der Übung: Drücke Enter (rechter kleiner Finger) am Zeilenende. Mit Auto-Einrückung (Standard) wird die Einrückung der nächsten Zeile für dich gesetzt – du kannst sie in den Einstellungen auch selbst tippen.",
+  "newCharacters": "",
+  "exercises": [
+    { "title": "if / else", "text": "if (a > b) { x++; }\nelse { x--; }" },
+    { "title": "for", "text": "for (int i = 0; i < n; i++)\n{\n    s += a[i];\n}" },
+    { "title": "while", "text": "while (i < 10) { i *= 2; }\ndo { j--; } while (j > 0);" },
+    { "title": "switch", "text": "var r = k switch\n{\n    1 => \"a\",\n    2 => \"b\",\n    _ => \"?\"\n};" },
+    { "title": "foreach", "text": "foreach (var (k, v) in m) { s[k] = v; }\nif (s?.Count > 0) { ok = !ok; }" }
+  ],
+  "drills": { "style": "symbols", "count": 2, "lines": 2, "lineLength": 40, "reviewShare": 1 }
+}

@@ -18,6 +18,7 @@ public partial class MainWindow : Window
         InitializeComponent();
         Loaded += (_, _) => Focus(); // the window needs keyboard focus to get TextInput
         DataContextChanged += OnDataContextChanged;
+        SourceInitialized += (_, _) => Services.ThemeService.ApplyTitleBar(this); // dark/light title bar
     }
 
     private MainViewModel? ViewModel => DataContext as MainViewModel;

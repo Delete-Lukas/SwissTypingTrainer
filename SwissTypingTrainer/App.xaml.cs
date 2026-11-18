@@ -14,12 +14,17 @@ public partial class App : Application
     {
         base.OnStartup(e);
 
+        var settings = new SettingsService();
+        ThemeService.Apply(settings.Settings.Theme); // dark or light, as saved
+
+        var snippets = new SnippetService();
         var main = new MainViewModel(
             new KeyboardLayoutService(),
-            new LessonService(),
-            new SnippetService(),
+            new LessonService(snippets: snippets),
+            snippets,
             new ProgressService(),
-            new StatsService());
+            new StatsService(),
+            settings);
 
         new MainWindow { DataContext = main }.Show();
     }

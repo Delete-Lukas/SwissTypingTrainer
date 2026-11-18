@@ -1,0 +1,17 @@
+{
+  "number": 17,
+  "block": "C",
+  "title": "Klammern & Verschachtelung",
+  "description": "Im echten Code sind Klammern ineinander verschachtelt: (a[i]), {(x)}, List<int>, Dictionary<string, List<int>>. Achtung: Hier gibt es keine automatische Klammer-Ergänzung – du tippst jede schliessende Klammer selbst. Zähle innerlich mit: Jede geöffnete Klammer muss wieder zu.",
+  "newCharacters": "",
+  "exercises": [
+    { "title": "Paare", "text": "() {} [] <> (a[i]) {(x)} [<>]\n((a)) {[b]} <(c)> [{()}]" },
+    { "title": "Generics", "text": "List<int> a = new();\nvar m = new Dictionary<string, List<int>>();\nf(a[i], b[(j)]) {(x)}; <(x)> [{y}]" },
+    { "title": "Aufrufe", "text": "f(g(a[0]), h[i](x));\nm[k].Add((a, b)); {[(c)]}" }
+  ],
+  "drills": {
+    "style": "tokens",
+    "count": 4, "lines": 2, "lineLength": 40, "reviewShare": 0.2,
+    "tokens": [ "(¤)", "[¤]", "{¤}", "<¤>", "(¤[¤])", "{(¤)}", "[(¤)]", "¤[¤](¤)", "List<¤>", "¤<¤, ¤>", "((¤))", "{[¤]}" ]
+  }
+}

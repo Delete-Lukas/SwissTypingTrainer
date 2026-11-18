@@ -22,6 +22,7 @@ public partial class TrainingViewModel : ObservableObject, IKeyboardInputTarget
     private readonly KeyboardLayoutService _layout;
     private readonly ProgressService _progressService;
     private readonly StatsService _statsService;
+    private readonly SettingsService _settingsService;
     private readonly TrainingPlan _plan;
     private readonly DispatcherTimer _timer;
     private readonly Dictionary<int, ExerciseResult> _results = new(); // exercise index -> latest result
@@ -37,11 +38,12 @@ public partial class TrainingViewModel : ObservableObject, IKeyboardInputTarget
     [ObservableProperty] private string _title = "";
     [ObservableProperty] private string _subtitle = "";
 
-    // Options (they move to the settings screen in phase 6)
+    // Options (loaded from and saved to the settings)
     [ObservableProperty] private bool _showKeyboard = true;
     [ObservableProperty] private bool _showWhitespace;
     [ObservableProperty] private bool _blockOnError;
     [ObservableProperty] private bool _autoIndent = true;
+    [ObservableProperty] private double _textFontSize = 26;
 
     // Live statistics
     [ObservableProperty] private string _wpmText = "0";
@@ -66,7 +68,8 @@ public partial class TrainingViewModel : ObservableObject, IKeyboardInputTarget
     [ObservableProperty] private string _lessonStatsText = "";
     [ObservableProperty] private bool _canGoToNextLesson;
 
-    public TrainingViewModel(KeyboardLayoutService layout, ProgressService progress, StatsService stats, TrainingPlan plan)
+    public TrainingViewModel(KeyboardLayoutService layout, ProgressService progress, StatsService stats,
+                             SettingsService settings, TrainingPlan plan)
     {
         if (plan.Exercises.Count == 0)
             throw new ArgumentException("At least one exercise is needed.", nameof(plan));
@@ -74,6 +77,16 @@ public partial class TrainingViewModel : ObservableObject, IKeyboardInputTarget
         _layout = layout;
         _progressService = progress;
         _statsService = stats;
+        _settingsService = settings;
+
+        // Start with your saved options.
+        var s = settings.Settings;
+        ShowKeyboard = s.ShowKeyboard;
+        ShowWhitespace = s.ShowWhitespace;
+        BlockOnError = s.BlockOnError;
+        AutoIndent = s.AutoIndent;
+        TextFontSize = s.TextFontSize;
+
         _plan = plan;
         Keyboard = new KeyboardViewModel(layout);
 
@@ -93,6 +106,9 @@ public partial class TrainingViewModel : ObservableObject, IKeyboardInputTarget
 
     /// <summary>The user wants to do the whole lesson again (with new drills).</summary>
     public event EventHandler? RepeatLessonRequested;
+
+    /// <summary>An exercise was finished and saved (e.g. to update the daily goal).</summary>
+    public event EventHandler? ExerciseCompleted;
 
     /// <summary>The on-screen keyboard with the highlighted next key.</summary>
     public KeyboardViewModel Keyboard { get; }
@@ -142,9 +158,28 @@ public partial class TrainingViewModel : ObservableObject, IKeyboardInputTarget
     [RelayCommand]
     private void RepeatLesson() => RepeatLessonRequested?.Invoke(this, EventArgs.Empty);
 
-    // Changing these options only makes sense for a fresh start.
-    partial void OnBlockOnErrorChanged(bool value) => StartExercise();
-    partial void OnAutoIndentChanged(bool value) => StartExercise();
+    // Option changes are saved, so they are the same next time.
+    partial void OnShowKeyboardChanged(bool value) => SaveOption(s => s.ShowKeyboard = value);
+    partial void OnShowWhitespaceChanged(bool value) => SaveOption(s => s.ShowWhitespace = value);
+
+    // These two only make sense for a fresh start, so the exercise restarts.
+    partial void OnBlockOnErrorChanged(bool value)
+    {
+        SaveOption(s => s.BlockOnError = value);
+        if (Engine is not null) StartExercise(); // Engine is null while the constructor runs
+    }
+
+    partial void OnAutoIndentChanged(bool value)
+    {
+        SaveOption(s => s.AutoIndent = value);
+        if (Engine is not null) StartExercise();
+    }
+
+    private void SaveOption(Action<AppSettings> change)
+    {
+        change(_settingsService.Settings);
+        _settingsService.Save();
+    }
 
     // ----- Keyboard input (called by MainWindow) -----
 
@@ -294,6 +329,7 @@ public partial class TrainingViewModel : ObservableObject, IKeyboardInputTarget
         _results[_exerciseIndex] = result;
         SaveExerciseResult(result);
         _statsService.Record(Engine.Target, Engine.Keystrokes); // details for heatmap, weak spots, ...
+        ExerciseCompleted?.Invoke(this, EventArgs.Empty);
 
         Passed = result.Accuracy >= PassAccuracy;
         ResultMessage = Passed

@@ -1,0 +1,31 @@
+{
+  "id": "speed",
+  "title": "Speed-Snippets",
+  "snippets": [
+    { "text": "var s = $\"{a}: {b}\";" },
+    { "text": "if (x > 0 && y < 9) { z++; }" },
+    { "text": "int[] a = { 1, 2, 3 };" },
+    { "text": "f(a[i], b[(j)]);" },
+    { "text": "x ??= new();" },
+    { "text": "var r = a?.b ?? c;" },
+    { "text": "for (int i = 0; i < n; i++) s += a[i];" },
+    { "text": "m[k] = (v, w);" },
+    { "text": "ok = !(a == b) || c != d;" },
+    { "text": "x => x * 2;" },
+    { "text": "p = @\"C:\\Temp\\x\";" },
+    { "text": "list.Where(x => x > 0).ToList();" },
+    { "text": "return a > b ? a : b;" },
+    { "text": "d[\"k\"] = $\"{v}%\";" },
+    { "text": "while (i-- > 0) { t[i] = 0; }" },
+    { "text": "g(h(a), [1, 2]);" },
+    { "text": "k %= 2; j /= 3; i *= 4;" },
+    { "text": "var (a, b) = (1, 2);" },
+    { "text": "if (s is null) return;" },
+    { "text": "y = x << 2 | 1;" },
+    { "text": "flags &= ~mask;" },
+    { "text": "z = a ^ b;" },
+    { "text": "e?.Invoke(this, []);" },
+    { "text": "t = (a + b) * (c - d) / 2;" },
+    { "text": "\"a\" + \"b\" == \"ab\";" }
+  ]
+}

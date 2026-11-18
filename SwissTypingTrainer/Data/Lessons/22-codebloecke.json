@@ -1,0 +1,14 @@
+{
+  "number": 22,
+  "block": "D",
+  "title": "Code-Blöcke mit Einrückung",
+  "description": "Mehrzeilige Blöcke wie im Editor. Mit Auto-Einrückung springt der Cursor nach Enter direkt an die richtige Stelle. Willst du die Einrückung selbst tippen (4 Leerzeichen oder Tab), schalte die Auto-Einrückung oben aus. Es gibt keine automatischen Klammern – auch die schliessende } tippst du selbst.",
+  "newCharacters": "",
+  "exercises": [
+    { "title": "Maximum", "text": "if (a[i] > max)\n{\n    max = a[i];\n    idx = i;\n}" },
+    { "title": "Gerade Zahlen", "text": "for (int i = 0; i < n; i++)\n{\n    if (a[i] % 2 == 0)\n    {\n        s += a[i];\n    }\n}" },
+    { "title": "try / catch", "text": "try\n{\n    f(a[0]);\n}\ncatch (Exception e)\n{\n    Log($\"{e.Message}\");\n}" },
+    { "title": "Methode", "text": "int Max(int[] a)\n{\n    var m = a[0];\n    for (int i = 1; i < a.Length; i++)\n        m = a[i] > m ? a[i] : m;\n    return m;\n}" }
+  ],
+  "drills": { "style": "symbols", "count": 2, "lines": 2, "lineLength": 40, "reviewShare": 1 }
+}

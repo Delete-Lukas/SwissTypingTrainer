@@ -1,0 +1,9 @@
+{
+  "number": 23,
+  "block": "D",
+  "title": "Speed-Training: zufällige Snippets",
+  "description": "Jetzt zählt auch das Tempo: Jede Runde dauert genau 1 Minute, die Uhr startet mit dem ersten Tastendruck. Tippe zufällige Code-Zeilen so schnell du kannst – aber bleib über 95 % Genauigkeit, sonst gilt die Lektion nicht als bestanden. Was in der Minute nicht fertig wird, zählt nicht als Fehler.",
+  "newCharacters": "",
+  "exercises": [],
+  "drills": { "style": "snippets", "source": "speed", "count": 10, "timeLimitSeconds": 60 }
+}

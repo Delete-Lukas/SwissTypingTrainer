@@ -1,0 +1,14 @@
+{
+  "number": 18,
+  "block": "D",
+  "title": "Einzelne Anweisungen",
+  "description": "Ab jetzt tippst du echten C#-Code. Jede Anweisung endet mit einem Semikolon (Shift + Komma, linke Shift). Achte auf den Rhythmus: Wörter flüssig, Symbole bewusst. Tipp: Lies die ganze Zeile einmal, bevor du loslegst.",
+  "newCharacters": "",
+  "exercises": [
+    { "title": "Variablen", "text": "int x = 5;\nint[] a = { 1, 2, 3 };\nvar s = $\"{x}\";" },
+    { "title": "Ausgabe", "text": "Console.WriteLine($\"{a}: {b}\");\nf(a, b[0], \"x\");" },
+    { "title": "Methodenaufrufe", "text": "list.Add(x);\nmap[k] = v;\nobj.Run(a, b);\nf(g(h(x)));" },
+    { "title": "Null-sicher", "text": "var t = (a, b);\ns ??= \"\";\nint n = s?.Length ?? 0;" }
+  ],
+  "drills": { "style": "symbols", "count": 2, "lines": 2, "lineLength": 40, "reviewShare": 1 }
+}

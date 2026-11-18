@@ -1,0 +1,17 @@
+{
+  "number": 15,
+  "block": "C",
+  "title": "Zuweisung & Rechnen: = += -= *= /= %= ++ --",
+  "description": "Zuweisungen mit Rechenoperation: x += 1 heisst x = x + 1. Das = (Shift+0) kommt immer zuletzt. Für + * % hält die RECHTE Hand Shift, für / und = die LINKE – bei += und *= wechselst du also die Shift-Seite! Das Minus braucht keine Zusatztaste. ++ und -- erhöhen bzw. verringern um 1.",
+  "newCharacters": "",
+  "exercises": [
+    { "title": "Operatoren", "text": "= += -= *= /= %= ++ --\n++ -- += -= *= /= %= =" },
+    { "title": "Zuweisungen", "text": "x += 1; y -= 2; z *= 3;\na /= 4; b %= 5; i++; j--;" },
+    { "title": "Rechnen", "text": "sum += a[i] * b[i];\ni++; n--; k %= 2; m = (a + b) / 2;" }
+  ],
+  "drills": {
+    "style": "tokens",
+    "count": 4, "lines": 2, "lineLength": 40, "reviewShare": 0.2,
+    "tokens": [ "¤ = ¤;", "¤ += 1;", "¤ -= ¤;", "¤ *= 2;", "¤ /= ¤;", "¤ %= 3;", "¤++;", "¤--;", "++¤;", "¤ = ¤ + ¤ * ¤;" ]
+  }
+}

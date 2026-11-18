@@ -1,0 +1,18 @@
+{
+  "number": 14,
+  "block": "C",
+  "title": "Vergleich & Logik: == != <= >= && || !",
+  "description": "Jetzt setzt du die Symbole zu Operatoren zusammen. == und != brauchst du für Vergleiche, <= und >= für Grenzen, && (und), || (oder) und ! (nicht) für Bedingungen. Achte auf die Wechsel: = ist Shift+0 (linke Shift), & ist Shift+6, | ist AltGr+7. Tippe zwei gleiche Zeichen als schnelles Doppel, ohne die Zusatztaste loszulassen.",
+  "newCharacters": "",
+  "exercises": [
+    { "title": "Operatoren", "text": "== != <= >= && || !\n== != <= >= && || !" },
+    { "title": "Vergleiche", "text": "a == b; c != d; e <= f; g >= h;\nx < y; i > j; m == n;" },
+    { "title": "Bedingungen", "text": "if (a && b || !c) { }\nx = a >= 0 && b <= 9;" },
+    { "title": "Verneinung", "text": "ok = !(a == b) && (c != d);\nif (!ok || x == null) { }" }
+  ],
+  "drills": {
+    "style": "tokens",
+    "count": 4, "lines": 2, "lineLength": 40, "reviewShare": 0.2,
+    "tokens": [ "¤ == ¤", "¤ != ¤", "¤ <= ¤", "¤ >= ¤", "¤ && ¤", "¤ || ¤", "!¤", "!(¤ == ¤)", "¤ < ¤ && ¤ > ¤", "(¤ || ¤)" ]
+  }
+}

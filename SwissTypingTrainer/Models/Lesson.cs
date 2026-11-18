@@ -34,8 +34,20 @@ public sealed class LessonExercise
 /// <summary>How the ExerciseGenerator builds random drills for a lesson.</summary>
 public sealed class DrillSettings
 {
-    /// <summary>"letters", "capitals", "numbers" or "symbols".</summary>
+    /// <summary>"letters", "capitals", "numbers", "symbols", "tokens" or "snippets".</summary>
     public string Style { get; set; } = "letters";
+
+    /// <summary>
+    /// For style "tokens": code patterns like "¤ == ¤". Every ¤ is replaced by a
+    /// random short name (a, x, i, ...), so "¤ == ¤" becomes e.g. "x == b".
+    /// </summary>
+    public List<string> Tokens { get; set; } = new();
+
+    /// <summary>For style "snippets": id of the snippet file in Data/Snippets (empty = all files).</summary>
+    public string? Source { get; set; }
+
+    /// <summary>Optional time limit per drill in seconds (timed exercises).</summary>
+    public int? TimeLimitSeconds { get; set; }
 
     /// <summary>How many drill exercises.</summary>
     public int Count { get; set; } = 3;

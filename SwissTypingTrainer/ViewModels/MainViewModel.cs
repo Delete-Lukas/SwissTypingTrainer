@@ -6,8 +6,8 @@ using SwissTypingTrainer.Services;
 namespace SwissTypingTrainer.ViewModels;
 
 /// <summary>
-/// The main window's ViewModel: holds the services and decides which screen
-/// is shown (lesson list, training, statistics, later settings).
+/// The main window's ViewModel: holds the services, decides which screen is
+/// shown (lessons, training, statistics, settings, ...) and shows the daily goal.
 /// MainWindow.xaml has a DataTemplate per screen type that picks the matching View.
 /// </summary>
 public partial class MainViewModel : ObservableObject
@@ -17,26 +17,42 @@ public partial class MainViewModel : ObservableObject
     private readonly SnippetService _snippets;
     private readonly ProgressService _progress;
     private readonly StatsService _stats;
+    private readonly SettingsService _settings;
 
-    [ObservableProperty]
-    private object _currentViewModel;
+    [ObservableProperty] private object _currentViewModel;
+
+    // Daily goal in the navigation bar
+    [ObservableProperty] private string _dailyGoalText = "";
+    [ObservableProperty] private double _dailyGoalProgress; // 0-1
+    [ObservableProperty] private string _streakText = "";
 
     public MainViewModel(KeyboardLayoutService layout, LessonService lessons, SnippetService snippets,
-                         ProgressService progress, StatsService stats)
+                         ProgressService progress, StatsService stats, SettingsService settings)
     {
         _layout = layout;
         _lessons = lessons;
         _snippets = snippets;
         _progress = progress;
         _stats = stats;
+        _settings = settings;
 
         LessonSelect = new LessonSelectViewModel(lessons, progress, layout, StartLesson);
         Statistics = new StatisticsViewModel(progress, stats, layout, StartWeakSpots);
+        Practice = new PracticeViewModel(this, stats);
+        CodeMode = new CodeModeViewModel(layout, StartPlan);
+        Settings = new SettingsViewModel(settings, RefreshDailyGoal);
+
         _currentViewModel = LessonSelect;
+        RefreshDailyGoal();
     }
 
     public LessonSelectViewModel LessonSelect { get; }
     public StatisticsViewModel Statistics { get; }
+    public PracticeViewModel Practice { get; }
+    public CodeModeViewModel CodeMode { get; }
+    public SettingsViewModel Settings { get; }
+
+    // ----- Navigation -----
 
     [RelayCommand]
     private void ShowLessons()
@@ -46,13 +62,30 @@ public partial class MainViewModel : ObservableObject
     }
 
     [RelayCommand]
+    private void ShowPractice()
+    {
+        Practice.Refresh();
+        CurrentViewModel = Practice;
+    }
+
+    [RelayCommand]
     private void ShowStatistics()
     {
         Statistics.Refresh();
         CurrentViewModel = Statistics;
     }
 
-    /// <summary>Free practice with all code snippets (Data/Snippets).</summary>
+    [RelayCommand]
+    private void ShowSettings()
+    {
+        Settings.Refresh();
+        CurrentViewModel = Settings;
+    }
+
+    [RelayCommand]
+    private void ShowCodeMode() => CurrentViewModel = CodeMode;
+
+    /// <summary>Free practice with all code snippets (Data/Snippets), no time limit.</summary>
     [RelayCommand]
     private void ShowSnippets()
     {
@@ -60,14 +93,14 @@ public partial class MainViewModel : ObservableObject
             .SelectMany(c => c.Snippets.Select(s => new Exercise { Title = c.Title, Text = s.Text }))
             .ToList();
         if (exercises.Count == 0) return;
-
-        var plan = new TrainingPlan { Title = "Code-Snippets", Exercises = exercises, Mode = "Snippets" };
-        CurrentViewModel = CreateTraining(plan);
+        StartPlan(new TrainingPlan { Title = "Code-Snippets", Exercises = exercises, Mode = "Snippets" });
     }
+
+    // ----- Starting exercises -----
 
     public void StartLesson(Lesson lesson)
     {
-        var plan = new TrainingPlan
+        StartPlan(new TrainingPlan
         {
             Title = $"Lektion {lesson.Number}: {lesson.Title}",
             Exercises = _lessons.CreateExercises(lesson),
@@ -75,8 +108,36 @@ public partial class MainViewModel : ObservableObject
             HasNextLesson = _lessons.GetNextLesson(lesson) is not null,
             Mode = "Lektion",
             FocusText = lesson.NewCharacters.Length > 0 ? $"Neu: {Spaced(lesson.NewCharacters)}" : null,
-        };
-        CurrentViewModel = CreateTraining(plan);
+        });
+    }
+
+    /// <summary>Symbol sprint: 1 minute of symbols and operators, as fast as possible.</summary>
+    public void StartSymbolSprint()
+    {
+        var settings = new DrillSettings { Style = "tokens", Tokens = _lessons.GetAllTokens().ToList(), Lines = 14, LineLength = 40, ReviewShare = 0.4 };
+        string text = new ExerciseGenerator().CreateDrill(settings, "", _lessons.GetAllSymbols());
+        StartPlan(new TrainingPlan
+        {
+            Title = "Symbol-Sprint",
+            Exercises = new[] { new Exercise { Title = "1 Minute", Text = text, TimeLimit = TimeSpan.FromMinutes(1) } },
+            Mode = "Symbol-Sprint",
+            FocusText = "Nur Symbole und Operatoren – so schnell wie möglich",
+        });
+    }
+
+    /// <summary>Timed test: random code snippets for 1, 3 or 5 minutes.</summary>
+    public void StartTimedTest(int minutes)
+    {
+        var snippets = _lessons.GetSnippetTexts();
+        if (snippets.Count == 0) return;
+        string text = new ExerciseGenerator().CreateSnippetText(snippets, minutes * 60 * 8);
+        StartPlan(new TrainingPlan
+        {
+            Title = $"Zeittest: {minutes} {(minutes == 1 ? "Minute" : "Minuten")}",
+            Exercises = new[] { new Exercise { Title = "Zufällige Snippets", Text = text, TimeLimit = TimeSpan.FromMinutes(minutes) } },
+            Mode = $"Zeittest {minutes} min",
+            FocusText = "Die Zeit startet mit dem ersten Tastendruck",
+        });
     }
 
     /// <summary>
@@ -90,26 +151,25 @@ public partial class MainViewModel : ObservableObject
         if (symbols.Length == 0 && pairs.Count == 0)
             return; // nothing to train (the statistics screen explains why)
 
-        string review = new(_lessons.Lessons.SelectMany(l => l.NewCharacters)
-            .Where(ExerciseGenerator.IsSymbol).Distinct().ToArray());
         var generator = new ExerciseGenerator();
+        string review = _lessons.GetAllSymbols();
         var exercises = Enumerable.Range(1, 5)
             .Select(i => new Exercise { Title = $"Schwachstellen {i}", Text = generator.CreateWeakSpotDrill(symbols, pairs, review) })
             .ToList();
 
-        var plan = new TrainingPlan
+        StartPlan(new TrainingPlan
         {
             Title = "Schwachstellen-Training",
             Exercises = exercises,
             Mode = "Schwachstellen",
             FocusText = $"Fokus: {Spaced(symbols)} {string.Join(" ", pairs)}".TrimEnd(),
-        };
-        CurrentViewModel = CreateTraining(plan);
+        });
     }
 
-    private TrainingViewModel CreateTraining(TrainingPlan plan)
+    /// <summary>Opens the training screen with this plan.</summary>
+    public void StartPlan(TrainingPlan plan)
     {
-        var training = new TrainingViewModel(_layout, _progress, _stats, plan);
+        var training = new TrainingViewModel(_layout, _progress, _stats, _settings, plan);
         training.BackRequested += (_, _) => ShowLessons();
         training.NextLessonRequested += (_, _) =>
         {
@@ -121,7 +181,23 @@ public partial class MainViewModel : ObservableObject
             if (plan.Lesson is not null)
                 StartLesson(plan.Lesson); // new random drills each time
         };
-        return training;
+        training.ExerciseCompleted += (_, _) => RefreshDailyGoal();
+        CurrentViewModel = training;
+    }
+
+    // ----- Daily goal -----
+
+    public void RefreshDailyGoal()
+    {
+        int goal = Math.Max(1, _settings.Settings.DailyGoalMinutes);
+        double today = _progress.GetMinutesOn(DateTime.Now);
+        int streak = _progress.GetStreak(goal, DateTime.Now);
+
+        DailyGoalProgress = Math.Min(1, today / goal);
+        DailyGoalText = today >= goal
+            ? $"Tagesziel erreicht: {today:0} / {goal} min"
+            : $"Heute: {today:0} / {goal} min";
+        StreakText = streak == 1 ? "Serie: 1 Tag" : $"Serie: {streak} Tage";
     }
 
     private static string Spaced(string chars) => string.Join(" ", chars.ToCharArray());

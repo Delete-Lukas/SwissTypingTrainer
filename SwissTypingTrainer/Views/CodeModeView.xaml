@@ -1,0 +1,35 @@
+<UserControl x:Class="SwissTypingTrainer.Views.CodeModeView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- DataContext: CodeModeViewModel -->
+
+    <DockPanel Margin="28,20,28,20">
+        <StackPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+            <TextBlock Text="Code-Modus" FontSize="22" FontWeight="SemiBold" />
+            <TextBlock Foreground="{DynamicResource MutedTextBrush}" TextWrapping="Wrap" Margin="0,4,0,0"
+                       Text="Füge eigenen Code ein oder lade eine Datei. Langer Code wird in Übungen von wenigen Zeilen aufgeteilt. Zeichen, die es auf der Schweizer Tastatur nicht gibt (z. B. “typografische” Anführungszeichen), werden ersetzt." />
+        </StackPanel>
+
+        <!-- Options and start button -->
+        <DockPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
+            <Button DockPanel.Dock="Right" Content="Abtippen starten" Padding="24,8"
+                    Style="{DynamicResource AccentButtonStyle}" Command="{Binding StartCommand}" />
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <Button Content="Datei laden …" Command="{Binding LoadFileCommand}" Padding="14,6" Margin="0,0,20,0" />
+                <TextBlock Text="Zeilen pro Übung:" VerticalAlignment="Center" Margin="0,0,8,0" />
+                <ComboBox ItemsSource="{Binding LineChoices}" SelectedItem="{Binding LinesPerExercise}" Width="80" Margin="0,0,20,0" />
+                <CheckBox Content="Gemeinsame Einrückung entfernen" IsChecked="{Binding Dedent}" />
+            </StackPanel>
+        </DockPanel>
+
+        <TextBlock DockPanel.Dock="Bottom" Text="{Binding Info}" Foreground="{DynamicResource MutedTextBrush}"
+                   TextWrapping="Wrap" Margin="0,8,0,0" />
+
+        <!-- The code itself. A normal TextBox: here typing is just editing, not training. -->
+        <TextBox Text="{Binding Code, UpdateSourceTrigger=PropertyChanged}"
+                 AcceptsReturn="True" AcceptsTab="True"
+                 FontFamily="{DynamicResource CodeFont}" FontSize="14"
+                 VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
+                 TextWrapping="NoWrap" VerticalContentAlignment="Top" />
+    </DockPanel>
+</UserControl>

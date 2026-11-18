@@ -16,10 +16,22 @@ public class LessonServiceTests
     }
 
     [Fact]
-    public void Lessons_1_to_13_exist_in_order()
+    public void Lessons_1_to_24_exist_in_order()
     {
-        Assert.Equal(Enumerable.Range(1, 13), _service.Lessons.Select(l => l.Number).Take(13));
+        Assert.Equal(Enumerable.Range(1, 24), _service.Lessons.Select(l => l.Number));
     }
+
+    /// <summary>
+    /// Minimum symbol share per exercise: 40 % for the symbol and operator blocks (B, C).
+    /// Real C# code (block D) naturally has fewer symbols because of keywords and names,
+    /// so it must reach 35 %. Swiss text (block E) is about umlauts, not symbols.
+    /// </summary>
+    private static double MinSymbolShare(Lesson lesson) => lesson.Block switch
+    {
+        "B" or "C" => 0.40,
+        "D" => 0.35,
+        _ => 0,
+    };
 
     [Theory]
     [MemberData(nameof(LessonNumbers))]
@@ -53,10 +65,11 @@ public class LessonServiceTests
 
     [Theory]
     [MemberData(nameof(LessonNumbers))]
-    public void From_lesson_7_every_exercise_is_at_least_40_percent_symbols(int number)
+    public void From_lesson_7_every_exercise_has_enough_symbols(int number)
     {
-        if (number < 7) return;
         var lesson = _service.GetLesson(number)!;
+        double min = MinSymbolShare(lesson);
+        if (number < 7 || min == 0) return;
 
         // Try many random seeds, so the generated drills are checked too.
         for (int seed = 0; seed < 50; seed++)
@@ -64,7 +77,7 @@ public class LessonServiceTests
             foreach (var exercise in _service.CreateExercises(lesson, new Random(seed)))
             {
                 double share = ExerciseGenerator.SymbolShare(exercise.Text);
-                Assert.True(share >= 0.40,
+                Assert.True(share >= min,
                     $"Lesson {number}, \"{exercise.Title}\": only {share:P0} symbols:\n{exercise.Text}");
             }
         }
@@ -74,10 +87,18 @@ public class LessonServiceTests
     public void Lesson_takes_about_15_minutes()
     {
         // A beginner types roughly 40-60 characters per minute, so 15 minutes ≈ 600-900 characters.
-        foreach (var lesson in _service.Lessons.Where(l => l.Number <= 13))
+        foreach (var lesson in _service.Lessons)
         {
-            int chars = _service.CreateExercises(lesson, new Random(1)).Sum(e => e.Text.Length);
-            Assert.InRange(chars, 350, 1200);
+            var exercises = _service.CreateExercises(lesson, new Random(1));
+            if (exercises.All(e => e.TimeLimit is not null))
+            {
+                // Timed lesson: the clock decides. 8-15 rounds of up to 90 seconds.
+                double minutes = exercises.Sum(e => e.TimeLimit!.Value.TotalMinutes);
+                Assert.InRange(minutes, 8, 15);
+                continue;
+            }
+            int chars = exercises.Sum(e => e.Text.Length);
+            Assert.True(chars is >= 350 and <= 1200, $"Lesson {lesson.Number}: {chars} characters");
         }
     }
 

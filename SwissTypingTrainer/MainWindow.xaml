@@ -25,6 +25,15 @@
         <DataTemplate DataType="{x:Type vm:StatisticsViewModel}">
             <views:StatisticsView />
         </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:PracticeViewModel}">
+            <views:PracticeView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:CodeModeViewModel}">
+            <views:CodeModeView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:SettingsViewModel}">
+            <views:SettingsView />
+        </DataTemplate>
 
         <Style x:Key="NavButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
             <Setter Property="Focusable" Value="False" />
@@ -38,13 +47,26 @@
     <DockPanel>
         <!-- Navigation bar -->
         <Border DockPanel.Dock="Top" Background="{DynamicResource SurfaceBrush}" Padding="20,8">
-            <StackPanel Orientation="Horizontal">
-                <TextBlock Text="Swiss Typing Trainer" FontWeight="SemiBold" FontSize="15"
-                           VerticalAlignment="Center" Margin="0,0,28,0" />
-                <Button Content="Lektionen" Command="{Binding ShowLessonsCommand}" Style="{StaticResource NavButton}" />
-                <Button Content="Code-Snippets" Command="{Binding ShowSnippetsCommand}" Style="{StaticResource NavButton}" />
-                <Button Content="Statistik" Command="{Binding ShowStatisticsCommand}" Style="{StaticResource NavButton}" />
-            </StackPanel>
+            <DockPanel>
+                <!-- Daily goal and streak (right side) -->
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <StackPanel Margin="0,0,20,0" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding DailyGoalText}" FontSize="12" />
+                        <ProgressBar Value="{Binding DailyGoalProgress, Mode=OneWay}" Maximum="1" Height="4" Margin="0,4,0,0" />
+                    </StackPanel>
+                    <TextBlock Text="{Binding StreakText}" FontSize="12" VerticalAlignment="Center"
+                               Foreground="{DynamicResource MutedTextBrush}" />
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Swiss Typing Trainer" FontWeight="SemiBold" FontSize="15"
+                               VerticalAlignment="Center" Margin="0,0,28,0" />
+                    <Button Content="Lektionen" Command="{Binding ShowLessonsCommand}" Style="{StaticResource NavButton}" />
+                    <Button Content="Training" Command="{Binding ShowPracticeCommand}" Style="{StaticResource NavButton}" />
+                    <Button Content="Statistik" Command="{Binding ShowStatisticsCommand}" Style="{StaticResource NavButton}" />
+                    <Button Content="Einstellungen" Command="{Binding ShowSettingsCommand}" Style="{StaticResource NavButton}" />
+                </StackPanel>
+            </DockPanel>
         </Border>
 
         <ContentControl Content="{Binding CurrentViewModel}" Focusable="False" />

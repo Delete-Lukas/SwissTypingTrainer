@@ -89,7 +89,7 @@
                                               Version="{Binding Version}"
                                               ShowWhitespace="{Binding ShowWhitespace}"
                                               FontFamily="{DynamicResource CodeFont}"
-                                              FontSize="26"
+                                              FontSize="{Binding TextFontSize}"
                                               Typography.ContextualAlternates="False"
                                               Typography.StandardLigatures="False" />
                 </ScrollViewer>
