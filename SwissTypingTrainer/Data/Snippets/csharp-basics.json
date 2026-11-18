@@ -1,0 +1,17 @@
+{
+  "id": "csharp-basics",
+  "title": "C#-Grundlagen",
+  "snippets": [
+    { "text": "int x = 5;" },
+    { "text": "Console.WriteLine($\"Hallo {name}!\");" },
+    { "text": "if (a >= b && c != d)\n{\n    return items[i] ?? fallback;\n}" },
+    { "text": "var doubled = list.Where(x => x > 0).Select(x => x * 2);" },
+    { "text": "string path = @\"C:\\Temp\\data.json\";" },
+    { "text": "int flags = mask ^ 0xFF | ~bits;" },
+    { "text": "Dictionary<string, List<int>> map = new();" },
+    { "text": "public string Name { get; set; } = \"\";" },
+    { "text": "// Prüfe, ob die Übung gültig ist (Änderung nötig?)" },
+    { "text": "total += price * 1.08m; // inkl. MwSt. 8 %" },
+    { "text": "Markdown: `code` und ´Akzent´ #Titel @user" }
+  ]
+}
