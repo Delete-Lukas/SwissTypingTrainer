@@ -205,6 +205,14 @@ public sealed class TypingEngine
         }
     }
 
+    /// <summary>End the exercise early, e.g. when the time limit is reached.</summary>
+    public void Stop()
+    {
+        if (IsFinished) return;
+        IsPaused = false;
+        Finish();
+    }
+
     public void Pause()
     {
         if (IsPaused || IsFinished) return;

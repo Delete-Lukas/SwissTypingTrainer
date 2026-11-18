@@ -1,50 +1,25 @@
 ﻿<Window x:Class="SwissTypingTrainer.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:SwissTypingTrainer.ViewModels"
+        xmlns:views="clr-namespace:SwissTypingTrainer.Views"
         Title="Swiss Typing Trainer"
-        Height="560" Width="900"
+        Height="720" Width="1100" MinHeight="500" MinWidth="800"
+        WindowStartupLocation="CenterScreen"
         Background="{DynamicResource BackgroundBrush}"
         Foreground="{DynamicResource TextBrush}"
         FontFamily="Segoe UI" FontSize="14"
         Focusable="True"
         PreviewTextInput="Window_PreviewTextInput"
-        PreviewKeyDown="Window_PreviewKeyDown">
+        PreviewKeyDown="Window_PreviewKeyDown"
+        Deactivated="Window_Deactivated">
 
-    <Grid Margin="24">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="*" />
-        </Grid.RowDefinitions>
+    <Window.Resources>
+        <!-- "If the current screen is a TrainingViewModel, show a TrainingView." -->
+        <DataTemplate DataType="{x:Type vm:TrainingViewModel}">
+            <views:TrainingView />
+        </DataTemplate>
+    </Window.Resources>
 
-        <StackPanel>
-            <TextBlock Text="Layout-Test (Phase 1)" FontSize="22" FontWeight="SemiBold" />
-            <TextBlock Margin="0,4,0,0" Foreground="{DynamicResource MutedTextBrush}" TextWrapping="Wrap"
-                       Text="Tippe beliebige Zeichen – auch mit Shift, AltGr und Tottasten (^ dann Leertaste). Das Programm zeigt, mit welcher Taste und welchem Finger das Zeichen getippt wird." />
-        </StackPanel>
-
-        <!-- The hint for the last character -->
-        <Border Grid.Row="1" Margin="0,20,0,16" Padding="16" CornerRadius="8"
-                Background="{DynamicResource SurfaceBrush}">
-            <TextBlock Text="{Binding LastHint}" FontFamily="{DynamicResource CodeFont}" FontSize="20"
-                       Foreground="{DynamicResource AccentBrush}" TextWrapping="Wrap" />
-        </Border>
-
-        <!-- History, newest first -->
-        <ListBox Grid.Row="2" ItemsSource="{Binding History}" Focusable="False"
-                 Background="Transparent" BorderThickness="0" Foreground="{DynamicResource TextBrush}">
-            <ListBox.ItemTemplate>
-                <DataTemplate>
-                    <StackPanel Orientation="Horizontal" Margin="0,2">
-                        <TextBlock Text="{Binding Character}" Width="40" FontFamily="{DynamicResource CodeFont}"
-                                   FontSize="18" FontWeight="Bold" />
-                        <StackPanel>
-                            <TextBlock Text="{Binding Hint}" FontFamily="{DynamicResource CodeFont}" />
-                            <TextBlock Text="{Binding Details}" FontSize="12" Foreground="{DynamicResource MutedTextBrush}" />
-                        </StackPanel>
-                    </StackPanel>
-                </DataTemplate>
-            </ListBox.ItemTemplate>
-        </ListBox>
-    </Grid>
+    <ContentControl Content="{Binding CurrentViewModel}" Focusable="False" />
 </Window>

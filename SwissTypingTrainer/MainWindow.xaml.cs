@@ -1,46 +1,42 @@
 ﻿using System.Windows;
 using System.Windows.Input;
-using SwissTypingTrainer.Services;
 using SwissTypingTrainer.ViewModels;
 
 namespace SwissTypingTrainer;
 
+/// <summary>
+/// The main window catches all keyboard input and passes it to the current
+/// screen. Catching it here (instead of in a TextBox) means no control can
+/// "steal" keys, and there is no auto-pairing of brackets or quotes.
+/// </summary>
 public partial class MainWindow : Window
 {
-    private readonly LayoutExplorerViewModel _viewModel;
-
     public MainWindow()
     {
         InitializeComponent();
-
-        _viewModel = new LayoutExplorerViewModel(new KeyboardLayoutService());
-        DataContext = _viewModel;
-
-        // The window itself must have keyboard focus to receive TextInput.
-        Loaded += (_, _) => Focus();
+        Loaded += (_, _) => Focus(); // the window needs keyboard focus to get TextInput
     }
+
+    private IKeyboardInputTarget? InputTarget =>
+        (DataContext as MainViewModel)?.CurrentViewModel as IKeyboardInputTarget;
 
     // TextInput gives us the character Windows PRODUCED (after Shift, AltGr
     // and dead keys), not the physical key. That's exactly what we need.
     private void Window_PreviewTextInput(object sender, TextCompositionEventArgs e)
     {
-        if (string.IsNullOrEmpty(e.Text)) return;
-        _viewModel.HandleTextInput(e.Text);
-        e.Handled = true;
+        if (!string.IsNullOrEmpty(e.Text) && InputTarget?.OnTextInput(e.Text) == true)
+            e.Handled = true;
     }
 
-    // Enter and Tab are handled as keys (Tab would otherwise move the focus).
+    // KeyDown is only used for Backspace, Enter, Tab, Esc, Ctrl+R and to notice dead keys.
     private void Window_PreviewKeyDown(object sender, KeyEventArgs e)
     {
-        if (e.Key == Key.Enter)
-        {
-            _viewModel.HandleTextInput("\n");
+        bool isDeadKey = e.Key == Key.DeadCharProcessed;
+        Key key = e.Key == Key.System ? e.SystemKey : e.Key; // Alt combinations arrive as Key.System
+
+        if (InputTarget?.OnKeyDown(key, Keyboard.Modifiers, isDeadKey) == true)
             e.Handled = true;
-        }
-        else if (e.Key == Key.Tab)
-        {
-            _viewModel.HandleTextInput("\t");
-            e.Handled = true;
-        }
     }
+
+    private void Window_Deactivated(object? sender, EventArgs e) => InputTarget?.OnWindowDeactivated();
 }

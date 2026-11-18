@@ -228,6 +228,21 @@ public class TypingEngineTests
     }
 
     [Fact]
+    public void Stop_ends_the_exercise_early()
+    {
+        var engine = Create("abcdef");
+        bool finished = false;
+        engine.Finished += (_, _) => finished = true;
+        engine.TypeText("ab");
+
+        engine.Stop(); // e.g. time limit reached
+
+        Assert.True(engine.IsFinished);
+        Assert.True(finished);
+        Assert.Equal(100, engine.Accuracy); // untyped characters are not errors
+    }
+
+    [Fact]
     public void Typing_after_finish_is_ignored()
     {
         var engine = Create("a");

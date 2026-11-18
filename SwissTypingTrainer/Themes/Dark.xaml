@@ -6,10 +6,17 @@
     <SolidColorBrush x:Key="SurfaceBrush" Color="#252831" />
     <SolidColorBrush x:Key="BorderBrush" Color="#363A46" />
     <SolidColorBrush x:Key="TextBrush" Color="#E6E7EB" />
-    <SolidColorBrush x:Key="MutedTextBrush" Color="#9096A5" />
+    <SolidColorBrush x:Key="MutedTextBrush" Color="#6F7585" />
     <SolidColorBrush x:Key="AccentBrush" Color="#5AA9FF" />
-    <SolidColorBrush x:Key="CorrectBrush" Color="#5FD38D" />
-    <SolidColorBrush x:Key="WrongBrush" Color="#FF6B6B" />
+    <SolidColorBrush x:Key="OverlayBrush" Color="#E61B1D23" />
 
-    <FontFamily x:Key="CodeFont">Cascadia Code, Consolas</FontFamily>
+    <!-- Typing states -->
+    <SolidColorBrush x:Key="CorrectBrush" Color="#5FD38D" />
+    <SolidColorBrush x:Key="CorrectedBrush" Color="#E5B85C" />
+    <SolidColorBrush x:Key="WrongBrush" Color="#FF6B6B" />
+    <SolidColorBrush x:Key="WrongBackgroundBrush" Color="#40FF6B6B" />
+    <SolidColorBrush x:Key="CursorBrush" Color="#665AA9FF" />
+
+    <!-- Cascadia Mono = Cascadia Code without ligatures (=> must stay two characters!) -->
+    <FontFamily x:Key="CodeFont">Cascadia Mono, Cascadia Code, Consolas</FontFamily>
 </ResourceDictionary>

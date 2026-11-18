@@ -1,0 +1,145 @@
+<UserControl x:Class="SwissTypingTrainer.Views.TrainingView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:SwissTypingTrainer.Views.Controls">
+
+    <UserControl.Resources>
+        <!-- Small grey caption above a number -->
+        <Style x:Key="StatLabel" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}" />
+            <Setter Property="FontSize" Value="12" />
+        </Style>
+        <!-- The big number itself -->
+        <Style x:Key="StatValue" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="28" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="FontFamily" Value="{DynamicResource CodeFont}" />
+        </Style>
+        <!-- Nothing on this screen may take the keyboard focus, otherwise Space would "click" it. -->
+        <Style TargetType="CheckBox" BasedOn="{StaticResource {x:Type CheckBox}}">
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="Margin" Value="16,0,0,0" />
+        </Style>
+        <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="Margin" Value="8,0,0,0" />
+            <Setter Property="Padding" Value="14,6" />
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Margin="28,20,28,16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />  <!-- title + options -->
+            <RowDefinition Height="Auto" />  <!-- live statistics -->
+            <RowDefinition Height="Auto" />  <!-- progress bar -->
+            <RowDefinition Height="*" />     <!-- target text -->
+            <RowDefinition Height="Auto" />  <!-- hint for the next character -->
+            <RowDefinition Height="Auto" />  <!-- shortcut help -->
+        </Grid.RowDefinitions>
+
+        <!-- Title and options -->
+        <DockPanel>
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                <CheckBox Content="Leerzeichen zeigen" IsChecked="{Binding ShowWhitespace}" />
+                <CheckBox Content="Bei Fehler stoppen" IsChecked="{Binding BlockOnError}" />
+                <CheckBox Content="Auto-Einrückung" IsChecked="{Binding AutoIndent}" />
+                <Button Content="◀" Command="{Binding PreviousCommand}" ToolTip="Vorherige Übung" Margin="24,0,0,0" />
+                <Button Content="▶" Command="{Binding NextCommand}" ToolTip="Nächste Übung" />
+            </StackPanel>
+            <StackPanel>
+                <TextBlock Text="{Binding Title}" FontSize="22" FontWeight="SemiBold" />
+                <TextBlock Text="{Binding ExerciseCounter}" Foreground="{DynamicResource MutedTextBrush}" />
+            </StackPanel>
+        </DockPanel>
+
+        <!-- Live statistics -->
+        <UniformGrid Grid.Row="1" Columns="4" Margin="0,20,0,10">
+            <StackPanel>
+                <TextBlock Text="WPM" Style="{StaticResource StatLabel}" />
+                <TextBlock Text="{Binding WpmText}" Style="{StaticResource StatValue}" />
+            </StackPanel>
+            <StackPanel>
+                <TextBlock Text="Genauigkeit" Style="{StaticResource StatLabel}" />
+                <TextBlock Text="{Binding AccuracyText}" Style="{StaticResource StatValue}" />
+            </StackPanel>
+            <StackPanel>
+                <TextBlock Text="Fehler" Style="{StaticResource StatLabel}" />
+                <TextBlock Text="{Binding ErrorsText}" Style="{StaticResource StatValue}" />
+            </StackPanel>
+            <StackPanel>
+                <TextBlock Text="{Binding TimeLabel}" Style="{StaticResource StatLabel}" />
+                <TextBlock Text="{Binding TimeText}" Style="{StaticResource StatValue}" />
+            </StackPanel>
+        </UniformGrid>
+
+        <ProgressBar Grid.Row="2" Value="{Binding Progress, Mode=OneWay}" Maximum="100" Height="6" Margin="0,0,0,16" />
+
+        <!-- Target text, with the pause and result overlays on top of it -->
+        <Grid Grid.Row="3">
+            <Border Background="{DynamicResource SurfaceBrush}" CornerRadius="10" Padding="28,22">
+                <ScrollViewer Focusable="False" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                    <controls:TypingTextBlock Engine="{Binding Engine}"
+                                              Version="{Binding Version}"
+                                              ShowWhitespace="{Binding ShowWhitespace}"
+                                              FontFamily="{DynamicResource CodeFont}"
+                                              FontSize="26"
+                                              Typography.ContextualAlternates="False"
+                                              Typography.StandardLigatures="False" />
+                </ScrollViewer>
+            </Border>
+
+            <!-- Pause -->
+            <Border Background="{DynamicResource OverlayBrush}" CornerRadius="10"
+                    Visibility="{Binding IsPaused, Converter={StaticResource BoolToVisibility}}">
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <TextBlock Text="Pause" FontSize="32" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                    <TextBlock Text="Esc oder einfach weitertippen" Foreground="{DynamicResource MutedTextBrush}"
+                               HorizontalAlignment="Center" Margin="0,6,0,0" />
+                </StackPanel>
+            </Border>
+
+            <!-- Result -->
+            <Border Background="{DynamicResource OverlayBrush}" CornerRadius="10"
+                    Visibility="{Binding IsFinished, Converter={StaticResource BoolToVisibility}}">
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <TextBlock Text="Übung beendet" FontSize="32" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                    <TextBlock Text="{Binding ResultMessage}" FontSize="16" HorizontalAlignment="Center" Margin="0,8,0,20">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Foreground" Value="{DynamicResource CorrectedBrush}" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Passed}" Value="True">
+                                        <Setter Property="Foreground" Value="{DynamicResource CorrectBrush}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                    <TextBlock HorizontalAlignment="Center" FontFamily="{DynamicResource CodeFont}" FontSize="18">
+                        <Run Text="{Binding WpmText, Mode=OneWay}" /><Run Text=" WPM  ·  " />
+                        <Run Text="{Binding AccuracyText, Mode=OneWay}" /><Run Text="  ·  " />
+                        <Run Text="{Binding ErrorsText, Mode=OneWay}" /><Run Text=" Fehler  ·  " />
+                        <Run Text="{Binding TimeText, Mode=OneWay}" />
+                    </TextBlock>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,24,0,0">
+                        <Button Content="Nochmal (Ctrl+R)" Command="{Binding RestartCommand}" />
+                        <Button Content="Weiter (Enter)" Command="{Binding NextCommand}" Style="{DynamicResource AccentButtonStyle}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- How to type the next character -->
+        <StackPanel Grid.Row="4" Margin="0,14,0,0">
+            <TextBlock Text="Nächstes Zeichen" Style="{StaticResource StatLabel}" />
+            <TextBlock Text="{Binding NextHint}" FontFamily="{DynamicResource CodeFont}" FontSize="18"
+                       Foreground="{DynamicResource AccentBrush}" Margin="0,2,0,0" />
+            <TextBlock Text="Tottaste gedrückt – das Zeichen erscheint erst mit der nächsten Taste (allein: Leertaste)."
+                       Foreground="{DynamicResource CorrectedBrush}" Margin="0,4,0,0"
+                       Visibility="{Binding IsDeadKeyPending, Converter={StaticResource BoolToVisibility}}" />
+        </StackPanel>
+
+        <TextBlock Grid.Row="5" Margin="0,12,0,0" Foreground="{DynamicResource MutedTextBrush}" FontSize="12"
+                   Text="Esc = Pause  ·  Ctrl+R = Neustart  ·  Enter am Ende = nächste Übung" />
+    </Grid>
+</UserControl>
