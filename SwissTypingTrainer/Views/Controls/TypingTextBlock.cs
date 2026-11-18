@@ -83,6 +83,7 @@ public sealed class TypingTextBlock : TextBlock
         var wrong = GetBrush("WrongBrush");
         var wrongBack = GetBrush("WrongBackgroundBrush");
         var cursorBack = GetBrush("CursorBrush");
+        var cursorLine = GetCursorLine(GetBrush("CursorLineBrush"));
 
         for (int i = 0; i < _runs.Count; i++)
         {
@@ -102,12 +103,17 @@ public sealed class TypingTextBlock : TextBlock
                 CharState.AutoFilled => muted,
                 _ => isWhitespaceSymbol ? muted : text,
             };
+            bool isCursor = i == Engine.Position && !Engine.IsFinished;
             Brush? background = state == CharState.Wrong ? wrongBack : null;
-            if (i == Engine.Position && !Engine.IsFinished)
+            if (isCursor)
                 background = cursorBack;
 
             if (!ReferenceEquals(run.Foreground, foreground)) run.Foreground = foreground;
             if (!ReferenceEquals(run.Background, background)) run.Background = background;
+
+            // The cursor is a green "_" under the character, like the prompt in the app icon.
+            var decorations = isCursor ? cursorLine : null;
+            if (!ReferenceEquals(run.TextDecorations, decorations)) run.TextDecorations = decorations;
         }
 
         ScrollCursorIntoView();
@@ -139,4 +145,23 @@ public sealed class TypingTextBlock : TextBlock
     }
 
     private Brush? GetBrush(string key) => TryFindResource(key) as Brush;
+
+    // The underline is rebuilt only when the color changes (e.g. after switching dark/light).
+    private Brush? _cursorLineBrush;
+    private TextDecorationCollection? _cursorLine;
+
+    private TextDecorationCollection? GetCursorLine(Brush? brush)
+    {
+        if (brush is null) return null;
+        if (!ReferenceEquals(brush, _cursorLineBrush))
+        {
+            var pen = new Pen(brush, 3) { StartLineCap = PenLineCap.Round, EndLineCap = PenLineCap.Round };
+            var line = new TextDecoration(TextDecorationLocation.Underline, pen, 2,
+                                          TextDecorationUnit.FontRecommended, TextDecorationUnit.Pixel);
+            _cursorLine = new TextDecorationCollection { line };
+            _cursorLine.Freeze();
+            _cursorLineBrush = brush;
+        }
+        return _cursorLine;
+    }
 }

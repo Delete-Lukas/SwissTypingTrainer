@@ -7,7 +7,16 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
     <RootNamespace>SwissTypingTrainer</RootNamespace>
+    <!-- Icon of the .exe (Explorer, desktop shortcut, taskbar) -->
+    <ApplicationIcon>Assets\tipp.ico</ApplicationIcon>
   </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Images built into the program (window icon, logo in the navigation bar) -->
+    <Resource Include="Assets\tipp.ico" />
+    <Resource Include="Assets\tipp-64.png" />
+    <None Remove="Assets\tipp-512.png" />
+  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
