@@ -32,6 +32,7 @@ public partial class TrainingViewModel : ObservableObject, IKeyboardInputTarget
     [ObservableProperty] private string _exerciseCounter = "";
 
     // Options (they move to the settings screen in phase 6)
+    [ObservableProperty] private bool _showKeyboard = true;
     [ObservableProperty] private bool _showWhitespace;
     [ObservableProperty] private bool _blockOnError;
     [ObservableProperty] private bool _autoIndent = true;
@@ -59,6 +60,7 @@ public partial class TrainingViewModel : ObservableObject, IKeyboardInputTarget
 
         _layout = layout;
         _exercises = exercises;
+        Keyboard = new KeyboardViewModel(layout);
 
         // Refreshes time and WPM 5 times per second while you type.
         _timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(200) };
@@ -66,6 +68,9 @@ public partial class TrainingViewModel : ObservableObject, IKeyboardInputTarget
 
         StartExercise();
     }
+
+    /// <summary>The on-screen keyboard with the highlighted next key.</summary>
+    public KeyboardViewModel Keyboard { get; }
 
     private Exercise CurrentExercise => _exercises[_exerciseIndex];
 
@@ -123,6 +128,7 @@ public partial class TrainingViewModel : ObservableObject, IKeyboardInputTarget
         {
             // Do NOT mark this as handled, otherwise Windows can't combine it with the next key.
             IsDeadKeyPending = true;
+            UpdateHint(); // the keyboard now shows the second step (e.g. Space)
             return false;
         }
 
@@ -249,12 +255,23 @@ public partial class TrainingViewModel : ObservableObject, IKeyboardInputTarget
         if (IsFinished || Engine.ExpectedChar is not { } next)
         {
             NextHint = "";
+            Keyboard.Highlight(null);
             return;
         }
 
-        NextHint = _layout.TryGetKeyInfo(next, out _)
-            ? _layout.Describe(next)
-            : $"'{next}' gibt es auf der Schweizer Tastatur nicht";
+        if (!_layout.TryGetKeyInfo(next, out var info))
+        {
+            NextHint = $"'{next}' gibt es auf der Schweizer Tastatur nicht";
+            Keyboard.Highlight(null);
+            return;
+        }
+
+        NextHint = _layout.Describe(next);
+
+        // Characters with a dead key need two strokes (^ = [^] then [Space]).
+        // After the dead key was pressed, show the second stroke on the keyboard.
+        bool secondStep = IsDeadKeyPending && info.StartsWithDeadKey;
+        Keyboard.Highlight(info.Strokes[secondStep ? 1 : 0]);
     }
 
     private static string FormatTime(TimeSpan t) => $"{(int)t.TotalMinutes}:{t.Seconds:00}";

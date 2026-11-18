@@ -17,6 +17,28 @@
     <SolidColorBrush x:Key="WrongBackgroundBrush" Color="#40FF6B6B" />
     <SolidColorBrush x:Key="CursorBrush" Color="#665AA9FF" />
 
+    <!-- Finger colors. Same color for the same finger on both hands.
+         "...Brush" = solid (legend), "...Fill" = transparent key background. -->
+    <SolidColorBrush x:Key="FingerPinkyBrush" Color="#B486FF" />
+    <SolidColorBrush x:Key="FingerRingBrush" Color="#4C9AFF" />
+    <SolidColorBrush x:Key="FingerMiddleBrush" Color="#36C99E" />
+    <SolidColorBrush x:Key="FingerIndexBrush" Color="#F0A43A" />
+    <SolidColorBrush x:Key="FingerThumbBrush" Color="#8C95A8" />
+    <SolidColorBrush x:Key="FingerNoneBrush" Color="#4A4F5C" />
+    <SolidColorBrush x:Key="FingerPinkyFill" Color="#3AB486FF" />
+    <SolidColorBrush x:Key="FingerRingFill" Color="#3A4C9AFF" />
+    <SolidColorBrush x:Key="FingerMiddleFill" Color="#3A36C99E" />
+    <SolidColorBrush x:Key="FingerIndexFill" Color="#3AF0A43A" />
+    <SolidColorBrush x:Key="FingerThumbFill" Color="#308C95A8" />
+    <SolidColorBrush x:Key="FingerNoneFill" Color="#20808898" />
+
+    <!-- On-screen keyboard -->
+    <SolidColorBrush x:Key="KeyBorderBrush" Color="#3A3F4C" />
+    <SolidColorBrush x:Key="TargetKeyBrush" Color="#5AA9FF" />
+    <SolidColorBrush x:Key="ModifierKeyBrush" Color="#E5B85C" />
+    <SolidColorBrush x:Key="HighlightTextBrush" Color="#11131A" />
+    <SolidColorBrush x:Key="DeadKeyLabelBrush" Color="#E5B85C" />
+
     <!-- Cascadia Mono = Cascadia Code without ligatures (=> must stay two characters!) -->
     <FontFamily x:Key="CodeFont">Cascadia Mono, Cascadia Code, Consolas</FontFamily>
 </ResourceDictionary>

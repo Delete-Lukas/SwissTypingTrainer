@@ -1,0 +1,142 @@
+<UserControl x:Class="SwissTypingTrainer.Views.KeyboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:conv="clr-namespace:SwissTypingTrainer.Views.Converters">
+    <!-- DataContext: KeyboardViewModel -->
+
+    <UserControl.Resources>
+        <conv:FingerBrushConverter x:Key="FingerBrush" />
+
+        <Style x:Key="KeyLabel" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="{DynamicResource CodeFont}" />
+            <Setter Property="FontSize" Value="13" />
+        </Style>
+
+        <!-- One small square + text in the legend -->
+        <Style x:Key="LegendSwatch" TargetType="Border">
+            <Setter Property="Width" Value="12" />
+            <Setter Property="Height" Value="12" />
+            <Setter Property="CornerRadius" Value="3" />
+            <Setter Property="Margin" Value="14,0,5,0" />
+        </Style>
+    </UserControl.Resources>
+
+    <StackPanel>
+        <!-- The Viewbox scales the keyboard to the available space. -->
+        <Viewbox MaxHeight="230" HorizontalAlignment="Center">
+            <ItemsControl ItemsSource="{Binding Keys}" Width="{Binding Width}" Height="{Binding Height}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <Canvas />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+
+                <!-- Every key is placed at its own position on the Canvas. -->
+                <ItemsControl.ItemContainerStyle>
+                    <Style TargetType="ContentPresenter">
+                        <Setter Property="Canvas.Left" Value="{Binding Left}" />
+                        <Setter Property="Canvas.Top" Value="{Binding Top}" />
+                    </Style>
+                </ItemsControl.ItemContainerStyle>
+
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Width="{Binding Width}" Height="{Binding Height}">
+                            <!-- Key background in the finger color -->
+                            <Path x:Name="Shape" Data="{Binding Outline}"
+                                  Fill="{Binding Finger, Converter={StaticResource FingerBrush}, ConverterParameter=Fill}"
+                                  Stroke="{DynamicResource KeyBorderBrush}" StrokeThickness="1" />
+
+                            <!-- Labels (only in the top 48 px, so the tall Enter key looks right) -->
+                            <Grid x:Name="Labels" Margin="6,3,6,4" Height="41" VerticalAlignment="Top"
+                                  TextElement.Foreground="{DynamicResource TextBrush}">
+                                <!-- Shift character: top left -->
+                                <TextBlock Text="{Binding ShiftLabel}" HorizontalAlignment="Left" VerticalAlignment="Top">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock" BasedOn="{StaticResource KeyLabel}">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding ShiftIsDead}" Value="True">
+                                                    <Setter Property="Foreground" Value="{DynamicResource DeadKeyLabelBrush}" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                                <!-- Normal character: bottom left -->
+                                <TextBlock Text="{Binding NormalLabel}" HorizontalAlignment="Left" VerticalAlignment="Bottom">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock" BasedOn="{StaticResource KeyLabel}">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding NormalIsDead}" Value="True">
+                                                    <Setter Property="Foreground" Value="{DynamicResource DeadKeyLabelBrush}" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                                <!-- AltGr character: bottom right -->
+                                <TextBlock Text="{Binding AltGrLabel}" HorizontalAlignment="Right" VerticalAlignment="Bottom">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock" BasedOn="{StaticResource KeyLabel}">
+                                            <Setter Property="Opacity" Value="0.8" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding AltGrIsDead}" Value="True">
+                                                    <Setter Property="Foreground" Value="{DynamicResource DeadKeyLabelBrush}" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                                <!-- Letter keys: one big capital letter -->
+                                <TextBlock Text="{Binding LetterLabel}" Style="{StaticResource KeyLabel}" FontSize="18"
+                                           HorizontalAlignment="Left" VerticalAlignment="Top" />
+                                <!-- Special keys: Shift, Enter, ... -->
+                                <TextBlock Text="{Binding CenterLabel}" FontSize="12" Opacity="0.85"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Grid>
+                        </Grid>
+
+                        <DataTemplate.Triggers>
+                            <!-- Modifier to hold (Shift / AltGr): amber -->
+                            <DataTrigger Binding="{Binding IsModifierTarget}" Value="True">
+                                <Setter TargetName="Shape" Property="Fill" Value="{DynamicResource ModifierKeyBrush}" />
+                                <Setter TargetName="Shape" Property="Stroke" Value="{DynamicResource TextBrush}" />
+                                <Setter TargetName="Shape" Property="StrokeThickness" Value="2" />
+                                <Setter TargetName="Labels" Property="TextElement.Foreground" Value="{DynamicResource HighlightTextBrush}" />
+                            </DataTrigger>
+                            <!-- Key to press: blue -->
+                            <DataTrigger Binding="{Binding IsTarget}" Value="True">
+                                <Setter TargetName="Shape" Property="Fill" Value="{DynamicResource TargetKeyBrush}" />
+                                <Setter TargetName="Shape" Property="Stroke" Value="{DynamicResource TextBrush}" />
+                                <Setter TargetName="Shape" Property="StrokeThickness" Value="2" />
+                                <Setter TargetName="Labels" Property="TextElement.Foreground" Value="{DynamicResource HighlightTextBrush}" />
+                            </DataTrigger>
+                        </DataTemplate.Triggers>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </Viewbox>
+
+        <!-- Legend -->
+        <WrapPanel HorizontalAlignment="Center" Margin="0,8,0,0" TextElement.FontSize="12"
+                   TextElement.Foreground="{DynamicResource MutedTextBrush}">
+            <Border Style="{StaticResource LegendSwatch}" Background="{DynamicResource FingerPinkyBrush}" />
+            <TextBlock Text="kleiner Finger" />
+            <Border Style="{StaticResource LegendSwatch}" Background="{DynamicResource FingerRingBrush}" />
+            <TextBlock Text="Ringfinger" />
+            <Border Style="{StaticResource LegendSwatch}" Background="{DynamicResource FingerMiddleBrush}" />
+            <TextBlock Text="Mittelfinger" />
+            <Border Style="{StaticResource LegendSwatch}" Background="{DynamicResource FingerIndexBrush}" />
+            <TextBlock Text="Zeigefinger" />
+            <Border Style="{StaticResource LegendSwatch}" Background="{DynamicResource FingerThumbBrush}" />
+            <TextBlock Text="Daumen" />
+            <Border Style="{StaticResource LegendSwatch}" Background="{DynamicResource TargetKeyBrush}" Margin="28,0,5,0" />
+            <TextBlock Text="nächste Taste" />
+            <Border Style="{StaticResource LegendSwatch}" Background="{DynamicResource ModifierKeyBrush}" />
+            <TextBlock Text="Shift / AltGr halten" />
+            <TextBlock Text="^ ` ´ ~ ¨" Foreground="{DynamicResource DeadKeyLabelBrush}" Margin="28,0,5,0"
+                       FontFamily="{DynamicResource CodeFont}" />
+            <TextBlock Text="= Tottaste (danach Leertaste)" />
+        </WrapPanel>
+    </StackPanel>
+</UserControl>

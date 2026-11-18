@@ -109,6 +109,49 @@ public class TrainingViewModelTests
     }
 
     [Fact]
+    public void Keyboard_highlights_the_next_key_and_modifier()
+    {
+        var vm = Create("a{");
+        vm.OnTextInput("a");
+        Assert.True(vm.Keyboard.GetKey("AE").IsTarget);
+        Assert.True(vm.Keyboard.GetKey("AltGr").IsModifierTarget);
+        Assert.False(vm.Keyboard.GetKey("A").IsTarget);
+    }
+
+    [Fact]
+    public void After_a_dead_key_the_keyboard_shows_space()
+    {
+        var vm = Create("x ^ y");
+        vm.OnTextInput("x ");
+        Assert.True(vm.Keyboard.GetKey("Caret").IsTarget);
+
+        vm.OnKeyDown(Key.DeadCharProcessed, ModifierKeys.None, isDeadKey: true);
+
+        Assert.True(vm.Keyboard.GetKey("Space").IsTarget);
+        Assert.False(vm.Keyboard.GetKey("Caret").IsTarget);
+    }
+
+    [Fact]
+    public void Capital_umlaut_shows_shift_letter_after_the_dead_key()
+    {
+        var vm = Create("Ä");
+        Assert.True(vm.Keyboard.GetKey("Diaeresis").IsTarget);
+
+        vm.OnKeyDown(Key.DeadCharProcessed, ModifierKeys.None, isDeadKey: true);
+
+        Assert.True(vm.Keyboard.GetKey("A").IsTarget);
+        Assert.True(vm.Keyboard.GetKey("RightShift").IsModifierTarget);
+    }
+
+    [Fact]
+    public void Nothing_is_highlighted_when_finished()
+    {
+        var vm = Create("a");
+        vm.OnTextInput("a");
+        Assert.DoesNotContain(vm.Keyboard.Keys, k => k.IsTarget || k.IsModifierTarget);
+    }
+
+    [Fact]
     public void Hint_describes_the_next_character()
     {
         var vm = Create("a{");

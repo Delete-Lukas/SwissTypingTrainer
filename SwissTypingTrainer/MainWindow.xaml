@@ -4,7 +4,7 @@
         xmlns:vm="clr-namespace:SwissTypingTrainer.ViewModels"
         xmlns:views="clr-namespace:SwissTypingTrainer.Views"
         Title="Swiss Typing Trainer"
-        Height="720" Width="1100" MinHeight="500" MinWidth="800"
+        Height="820" Width="1100" MinHeight="560" MinWidth="800"
         WindowStartupLocation="CenterScreen"
         Background="{DynamicResource BackgroundBrush}"
         Foreground="{DynamicResource TextBrush}"
