@@ -39,6 +39,35 @@ public sealed class ExerciseGenerator
         return string.Join("\n", lines);
     }
 
+    /// <summary>
+    /// Weak-spots drill: code-like tokens built from your weakest symbols and
+    /// combinations, e.g. weak pair "){" gives tokens like "x){".
+    /// </summary>
+    public string CreateWeakSpotDrill(string weakSymbols, IReadOnlyList<string> weakPairs, string reviewSymbols,
+                                      int lines = 2, int lineLength = 44)
+    {
+        if (weakSymbols.Length == 0)
+            weakSymbols = new string(weakPairs.SelectMany(p => p).Where(IsSymbol).Distinct().ToArray());
+        if (weakSymbols.Length == 0)
+            throw new ArgumentException("No weak spots given.");
+
+        var result = new List<string>();
+        for (int i = 0; i < lines; i++)
+        {
+            var line = new StringBuilder();
+            while (line.Length < lineLength)
+            {
+                string token = weakPairs.Count > 0 && _random.NextDouble() < 0.4
+                    ? PickFrom(CodeLetters) + weakPairs[_random.Next(weakPairs.Count)]
+                    : SymbolToken(weakSymbols, reviewSymbols, reviewShare: 0.2);
+                if (line.Length > 0) line.Append(' ');
+                line.Append(token);
+            }
+            result.Add(line.ToString());
+        }
+        return string.Join("\n", result);
+    }
+
     private string CreateLine(DrillSettings settings, string newChars, string reviewChars)
     {
         var line = new StringBuilder();

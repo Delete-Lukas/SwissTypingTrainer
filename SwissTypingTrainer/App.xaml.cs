@@ -18,7 +18,8 @@ public partial class App : Application
             new KeyboardLayoutService(),
             new LessonService(),
             new SnippetService(),
-            new ProgressService());
+            new ProgressService(),
+            new StatsService());
 
         new MainWindow { DataContext = main }.Show();
     }

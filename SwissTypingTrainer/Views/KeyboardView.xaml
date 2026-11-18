@@ -6,6 +6,7 @@
 
     <UserControl.Resources>
         <conv:FingerBrushConverter x:Key="FingerBrush" />
+        <conv:HeatBrushConverter x:Key="HeatBrush" />
 
         <Style x:Key="KeyLabel" TargetType="TextBlock">
             <Setter Property="FontFamily" Value="{DynamicResource CodeFont}" />
@@ -41,7 +42,7 @@
 
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <Grid Width="{Binding Width}" Height="{Binding Height}">
+                        <Grid Width="{Binding Width}" Height="{Binding Height}" ToolTip="{Binding HeatText}">
                             <!-- Key background in the finger color -->
                             <Path x:Name="Shape" Data="{Binding Outline}"
                                   Fill="{Binding Finger, Converter={StaticResource FingerBrush}, ConverterParameter=Fill}"
@@ -97,6 +98,14 @@
                         </Grid>
 
                         <DataTemplate.Triggers>
+                            <!-- Heatmap (statistics): key color = error rate -->
+                            <DataTrigger Binding="{Binding IsDimmed}" Value="True">
+                                <Setter TargetName="Shape" Property="Fill" Value="{DynamicResource FingerNoneFill}" />
+                                <Setter TargetName="Labels" Property="Opacity" Value="0.35" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding HasHeat}" Value="True">
+                                <Setter TargetName="Shape" Property="Fill" Value="{Binding Heat, Converter={StaticResource HeatBrush}}" />
+                            </DataTrigger>
                             <!-- Modifier to hold (Shift / AltGr): amber -->
                             <DataTrigger Binding="{Binding IsModifierTarget}" Value="True">
                                 <Setter TargetName="Shape" Property="Fill" Value="{DynamicResource ModifierKeyBrush}" />
@@ -119,6 +128,7 @@
 
         <!-- Legend -->
         <WrapPanel HorizontalAlignment="Center" Margin="0,8,0,0" TextElement.FontSize="12"
+                   Visibility="{Binding ShowFingerLegend, Converter={StaticResource BoolToVisibility}}"
                    TextElement.Foreground="{DynamicResource MutedTextBrush}">
             <Border Style="{StaticResource LegendSwatch}" Background="{DynamicResource FingerPinkyBrush}" />
             <TextBlock Text="kleiner Finger" />

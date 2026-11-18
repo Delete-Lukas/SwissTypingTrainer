@@ -77,6 +77,21 @@ public partial class KeyViewModel : ObservableObject
     /// <summary>This modifier (Shift or AltGr) must be held for the next key.</summary>
     [ObservableProperty] private bool _isModifierTarget;
 
+    // ----- Heatmap (statistics screen) -----
+
+    /// <summary>Error rate 0.0-1.0 for the heatmap, or null when the key has no data.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasHeat))]
+    private double? _heat;
+
+    public bool HasHeat => Heat is not null;
+
+    /// <summary>Tooltip, e.g. "{ : 12 % Fehler · 48× getippt".</summary>
+    [ObservableProperty] private string? _heatText;
+
+    /// <summary>Heatmap shows no data for this key at the chosen level.</summary>
+    [ObservableProperty] private bool _isDimmed;
+
     private static string? Show(KeyOutput? output) => output is null ? null : output.Character.ToString();
 
     private Geometry CreateOutline(KeyDefinition key)

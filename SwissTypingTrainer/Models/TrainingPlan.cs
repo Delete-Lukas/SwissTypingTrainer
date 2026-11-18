@@ -12,6 +12,9 @@ public sealed class TrainingPlan
     /// <summary>Is there a lesson after this one?</summary>
     public bool HasNextLesson { get; init; }
 
-    /// <summary>Name for the history ("Lektion", "Snippets").</summary>
-    public string Mode => Lesson is null ? "Snippets" : "Lektion";
+    /// <summary>Name for the history: "Lektion", "Snippets", "Schwachstellen", ...</summary>
+    public string Mode { get; init; } = "Snippets";
+
+    /// <summary>Characters to point out in the subtitle ("Neu: ..." / "Fokus: ..."), optional.</summary>
+    public string? FocusText { get; init; }
 }

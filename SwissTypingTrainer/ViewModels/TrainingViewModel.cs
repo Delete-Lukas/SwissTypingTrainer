@@ -21,6 +21,7 @@ public partial class TrainingViewModel : ObservableObject, IKeyboardInputTarget
 
     private readonly KeyboardLayoutService _layout;
     private readonly ProgressService _progressService;
+    private readonly StatsService _statsService;
     private readonly TrainingPlan _plan;
     private readonly DispatcherTimer _timer;
     private readonly Dictionary<int, ExerciseResult> _results = new(); // exercise index -> latest result
@@ -65,13 +66,14 @@ public partial class TrainingViewModel : ObservableObject, IKeyboardInputTarget
     [ObservableProperty] private string _lessonStatsText = "";
     [ObservableProperty] private bool _canGoToNextLesson;
 
-    public TrainingViewModel(KeyboardLayoutService layout, ProgressService progress, TrainingPlan plan)
+    public TrainingViewModel(KeyboardLayoutService layout, ProgressService progress, StatsService stats, TrainingPlan plan)
     {
         if (plan.Exercises.Count == 0)
             throw new ArgumentException("At least one exercise is needed.", nameof(plan));
 
         _layout = layout;
         _progressService = progress;
+        _statsService = stats;
         _plan = plan;
         Keyboard = new KeyboardViewModel(layout);
 
@@ -262,8 +264,8 @@ public partial class TrainingViewModel : ObservableObject, IKeyboardInputTarget
         string text = $"Übung {_exerciseIndex + 1} / {_plan.Exercises.Count}";
         if (!string.IsNullOrEmpty(CurrentExercise.Title))
             text += $" · {CurrentExercise.Title}";
-        if (_plan.Lesson is { NewCharacters.Length: > 0 } lesson)
-            text += $" · Neu: {string.Join(" ", lesson.NewCharacters.ToCharArray())}";
+        if (!string.IsNullOrEmpty(_plan.FocusText))
+            text += $" · {_plan.FocusText}";
         return text;
     }
 
@@ -291,6 +293,7 @@ public partial class TrainingViewModel : ObservableObject, IKeyboardInputTarget
         var result = Engine.GetResult();
         _results[_exerciseIndex] = result;
         SaveExerciseResult(result);
+        _statsService.Record(Engine.Target, Engine.Keystrokes); // details for heatmap, weak spots, ...
 
         Passed = result.Accuracy >= PassAccuracy;
         ResultMessage = Passed

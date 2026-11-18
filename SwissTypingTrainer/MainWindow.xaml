@@ -22,6 +22,9 @@
         <DataTemplate DataType="{x:Type vm:LessonSelectViewModel}">
             <views:LessonSelectView />
         </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:StatisticsViewModel}">
+            <views:StatisticsView />
+        </DataTemplate>
 
         <Style x:Key="NavButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
             <Setter Property="Focusable" Value="False" />
@@ -40,6 +43,7 @@
                            VerticalAlignment="Center" Margin="0,0,28,0" />
                 <Button Content="Lektionen" Command="{Binding ShowLessonsCommand}" Style="{StaticResource NavButton}" />
                 <Button Content="Code-Snippets" Command="{Binding ShowSnippetsCommand}" Style="{StaticResource NavButton}" />
+                <Button Content="Statistik" Command="{Binding ShowStatisticsCommand}" Style="{StaticResource NavButton}" />
             </StackPanel>
         </Border>
 
