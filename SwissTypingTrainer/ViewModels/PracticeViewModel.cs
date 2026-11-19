@@ -20,6 +20,9 @@ public partial class PracticeViewModel : ObservableObject
 
     [ObservableProperty] private string _weakSpotsInfo = "";
 
+    /// <summary>Which letters the words mode uses.</summary>
+    [ObservableProperty] private string _wordsInfo = "";
+
     public PracticeViewModel(MainViewModel main, StatsService stats)
     {
         _main = main;
@@ -29,11 +32,8 @@ public partial class PracticeViewModel : ObservableObject
 
     public void Refresh()
     {
-        CanStartWeakSpots = _stats.TotalAttempts >= StatisticsViewModel.MinAttemptsForWeakSpots
-                            && (_stats.GetWeakSymbols(6).Length > 0 || _stats.GetWeakPairs(4).Count > 0);
-        WeakSpotsInfo = CanStartWeakSpots
-            ? $"Fokus: {string.Join(" ", _stats.GetWeakSymbols(6).ToCharArray())}"
-            : $"Verfügbar ab {StatisticsViewModel.MinAttemptsForWeakSpots} getippten Zeichen (bisher {_stats.TotalAttempts}).";
+        (CanStartWeakSpots, WeakSpotsInfo) = StatisticsViewModel.DescribeWeakSpots(_stats);
+        WordsInfo = _main.DescribeLearnedLetters();
     }
 
     [RelayCommand]
@@ -51,4 +51,10 @@ public partial class PracticeViewModel : ObservableObject
 
     [RelayCommand(CanExecute = nameof(CanStartWeakSpots))]
     private void StartWeakSpots() => _main.StartWeakSpots();
+
+    [RelayCommand]
+    private void StartWords() => _main.StartWords();
+
+    [RelayCommand]
+    private void StartTexts() => _main.StartTexts();
 }

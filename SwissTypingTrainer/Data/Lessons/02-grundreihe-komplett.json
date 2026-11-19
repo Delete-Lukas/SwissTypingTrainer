@@ -9,5 +9,5 @@
     { "title": "Kleiner Finger: ä", "text": "ää öä äö ää lä kä sä äh\nöä äö ää lä jä hä" },
     { "title": "Wörter", "text": "glas hals saga hash lag gas sah\nhall half fass jagd klag haha" }
   ],
-  "drills": { "style": "letters", "count": 4, "lines": 2, "lineLength": 40, "reviewShare": 0.5 }
+  "drills": { "style": "words", "count": 4, "lines": 2, "lineLength": 40, "reviewShare": 0.5 }
 }

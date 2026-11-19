@@ -10,5 +10,5 @@
     { "title": "Wörter", "text": "der die das wer wo was ist es sie\ner zu tor rot gut quer jetzt ruhig" },
     { "title": "Mit ü", "text": "über für tür würde früh kühl\ngrüss prüfe frühe tür über" }
   ],
-  "drills": { "style": "letters", "count": 4, "lines": 2, "lineLength": 42, "reviewShare": 0.4 }
+  "drills": { "style": "words", "count": 4, "lines": 2, "lineLength": 42, "reviewShare": 0.4 }
 }

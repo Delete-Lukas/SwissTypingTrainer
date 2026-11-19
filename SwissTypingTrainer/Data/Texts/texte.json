@@ -1,0 +1,54 @@
+{
+  "id": "texte",
+  "title": "Texte",
+  "texts": [
+    {
+      "title": "Der erste Tag",
+      "text": "Heute beginne ich mit dem Zehnfingersystem. Am Anfang fühlt sich alles langsam und ungewohnt an. Meine Finger suchen die Tasten, und mein Blick will immer wieder auf die Tastatur. Aber ich bleibe ruhig und schaue auf den Bildschirm. Nach ein paar Tagen wird es leichter, und irgendwann denke ich gar nicht mehr an die Tasten."
+    },
+    {
+      "title": "Genauigkeit vor Tempo",
+      "text": "Wer schnell tippen will, muss zuerst sauber tippen. Jeder Fehler kostet Zeit, weil man ihn bemerken, löschen und neu schreiben muss. Darum lohnt es sich, am Anfang bewusst langsam zu bleiben. Das Tempo kommt von allein, wenn die Bewegungen sitzen. Ein ruhiger Rhythmus ist besser als kurze, hektische Sprints."
+    },
+    {
+      "title": "Ein Morgen in Bern",
+      "text": "Die Sonne geht über der Aare auf, und die ersten Trams fahren durch die Altstadt. In einer kleinen Bäckerei duftet es nach frischen Gipfeli. Ein Velo klingelt, eine Katze sitzt auf einer Treppe. Unter den Lauben öffnen die Läden ihre Türen, und langsam füllen sich die Gassen mit Leuten, die zur Arbeit gehen."
+    },
+    {
+      "title": "Warum Programmierer tippen",
+      "text": "Beim Programmieren verbringt man viel Zeit mit Denken und wenig mit Schreiben. Trotzdem hilft es, schnell und sicher zu tippen: Wer nicht nach den Tasten suchen muss, bleibt mit dem Kopf beim Problem. Besonders die Sonderzeichen wie Klammern, Semikolons und Anführungszeichen sind wichtig, denn ohne sie läuft kein Code."
+    },
+    {
+      "title": "Die Schweizer Tastatur",
+      "text": "Auf der Schweizer Tastatur liegt das Z oben und das Y unten. Die Umlaute ü, ö und ä haben eigene Tasten, und mit Shift entstehen è, é und à. Für eckige und geschweifte Klammern braucht man die AltGr-Taste. Das ist am Anfang ungewohnt, aber mit etwas Übung findet der kleine Finger den Weg ganz von selbst."
+    },
+    {
+      "title": "Wanderung im Herbst",
+      "text": "Am Samstag sind wir früh aufgebrochen. Der Weg führte zuerst durch einen dichten Wald, dann über eine offene Wiese mit Kühen. Oben auf dem Grat war die Luft kalt und klar. Wir konnten bis zu den Alpen sehen, deren Gipfel schon Schnee trugen. Beim Abstieg haben wir in einer Hütte eine warme Suppe gegessen."
+    },
+    {
+      "title": "Pausen machen",
+      "text": "Lange Übungen ohne Pause bringen wenig. Nach etwa zwanzig Minuten lässt die Konzentration nach, und die Fehler werden häufiger. Steh kurz auf, lockere die Schultern und schau aus dem Fenster. Danach geht es mit frischem Kopf weiter. Lieber jeden Tag eine Viertelstunde üben als einmal pro Woche zwei Stunden."
+    },
+    {
+      "title": "Der Bahnhof",
+      "text": "Auf dem Bahnhof herrscht reges Treiben. Ein Zug nach Zürich fährt gleich ab, ein anderer aus Genf ist gerade angekommen. Reisende ziehen ihre Koffer über den Perron, eine Durchsage nennt Gleis und Abfahrtszeit. Am Kiosk kaufe ich eine Zeitung und einen Kaffee. Pünktlich um acht Uhr rollt mein Zug los."
+    },
+    {
+      "title": "Fehler sind normal",
+      "text": "Niemand tippt ohne Fehler. Wichtig ist nur, was man daraus macht. Die Statistik zeigt dir, welche Tasten dir noch Mühe machen. Vielleicht verwechselst du oft zwei Klammern, oder ein bestimmter Buchstabe kommt immer zu spät. Genau diese Stellen kannst du gezielt üben, bis sie genauso sicher sitzen wie der Rest."
+    },
+    {
+      "title": "Ein Rezept: Rösti",
+      "text": "Für eine Rösti braucht man gekochte Kartoffeln vom Vortag. Man reibt sie grob und würzt sie mit Salz und Pfeffer. In einer Pfanne wird Butter erhitzt, dann kommen die Kartoffeln hinein. Nach etwa zehn Minuten wendet man die Rösti mit Hilfe eines Tellers. Sie ist fertig, wenn beide Seiten goldbraun und knusprig sind."
+    },
+    {
+      "title": "Kleine Schritte",
+      "text": "Grosse Ziele erreicht man mit kleinen Schritten. Heute eine Lektion, morgen die nächste. Jeder Tag, an dem du übst, verlängert deine Serie. Und plötzlich merkst du, dass du eine E-Mail schreibst, ohne ein einziges Mal auf die Tastatur zu schauen. Genau dann weisst du, dass sich die Übung gelohnt hat."
+    },
+    {
+      "title": "Code lesen",
+      "text": "Guter Code ist wie ein guter Text: klar, ehrlich und gut gegliedert. Namen sollen erklären, was eine Variable enthält oder was eine Methode tut. Kommentare helfen dort, wo der Code allein nicht verständlich ist. Und wer seinen Code nach ein paar Wochen wieder liest, ist froh über jede Zeile, die einfach zu verstehen ist."
+    }
+  ]
+}

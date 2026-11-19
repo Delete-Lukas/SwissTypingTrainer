@@ -34,6 +34,27 @@
             <UniformGrid Columns="2">
                 <Border Style="{StaticResource Card}">
                     <StackPanel>
+                        <TextBlock Text="Wörter" Style="{StaticResource CardTitle}" />
+                        <TextBlock Style="{StaticResource CardText}" Text="{Binding WordsInfo}" />
+                        <StackPanel Orientation="Horizontal">
+                            <Button Content="Wörter üben" Command="{Binding StartWordsCommand}" Style="{DynamicResource AccentButtonStyle}" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Texte schreiben" Style="{StaticResource CardTitle}" />
+                        <TextBlock Style="{StaticResource CardText}"
+                                   Text="Ganze Absätze auf Deutsch mit Grossbuchstaben, Umlauten und Satzzeichen. Am besten ab Lektion 5." />
+                        <StackPanel Orientation="Horizontal">
+                            <Button Content="Text schreiben" Command="{Binding StartTextsCommand}" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
                         <TextBlock Text="Symbol-Sprint" Style="{StaticResource CardTitle}" />
                         <TextBlock Style="{StaticResource CardText}"
                                    Text="1 Minute nur Symbole und Operatoren: == != => ?? {} [] … So schnell du kannst, ohne Fehler." />

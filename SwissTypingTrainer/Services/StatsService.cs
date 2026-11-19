@@ -145,6 +145,26 @@ public sealed class StatsService
             .ToArray());
     }
 
+    /// <summary>Your weakest letters (most errors, slowest), worst first. Needs a bit more data than symbols.</summary>
+    public string GetWeakLetters(int count, int minAttempts = 10)
+    {
+        var letters = Data.Chars
+            .Where(c => c.Key.Length == 1 && char.IsLetter(c.Key[0]) && c.Value.Attempts >= minAttempts)
+            .ToList();
+        double average = AverageMs(letters.Select(l => l.Value));
+
+        return new string(letters
+            .Select(l => (Char: l.Key[0], Score: WeaknessScore(l.Value, average)))
+            .Where(l => l.Score > 0.05) // ignore tiny differences
+            .OrderByDescending(l => l.Score)
+            .Take(count)
+            .Select(l => l.Char)
+            .ToArray());
+    }
+
+    /// <summary>Everything the weak-spots mode can train: symbols, symbol combinations and letters.</summary>
+    public WeakSpots GetWeakSpots() => new(GetWeakSymbols(6), GetWeakPairs(4), GetWeakLetters(5));
+
     /// <summary>Your weakest combinations that contain a symbol (e.g. "){"), worst first.</summary>
     public IReadOnlyList<string> GetWeakPairs(int count, int minAttempts = 3)
     {

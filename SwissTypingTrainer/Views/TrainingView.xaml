@@ -84,8 +84,9 @@
         <!-- Target text, with the pause and result overlays on top of it -->
         <Grid Grid.Row="3">
             <Border Background="{DynamicResource SurfaceBrush}" CornerRadius="10" Padding="28,22">
-                <ScrollViewer Focusable="False" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                <ScrollViewer Focusable="False" HorizontalScrollBarVisibility="{Binding HorizontalScroll}" VerticalScrollBarVisibility="Auto">
                     <controls:TypingTextBlock Engine="{Binding Engine}"
+                                              TextWrapping="{Binding TextWrapping}"
                                               Version="{Binding Version}"
                                               ShowWhitespace="{Binding ShowWhitespace}"
                                               FontFamily="{DynamicResource CodeFont}"

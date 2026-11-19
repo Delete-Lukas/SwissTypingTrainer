@@ -133,6 +133,35 @@ public sealed class ExerciseGenerator
         return string.Join("\n", parts);
     }
 
+    /// <summary>
+    /// Lines of real words. Words containing one of the focus characters (new or
+    /// weak letters) are picked most of the time, the others for variety.
+    /// </summary>
+    public string CreateWordDrill(IReadOnlyList<string> words, string focus, int lines, int lineLength)
+    {
+        if (words.Count == 0)
+            throw new ArgumentException("No words available.");
+
+        var focused = focus.Length == 0 ? new List<string>() : words.Where(w => w.Any(focus.Contains)).ToList();
+        var result = new List<string>();
+        string? last = null;
+        for (int i = 0; i < lines; i++)
+        {
+            var line = new StringBuilder();
+            while (line.Length < lineLength)
+            {
+                var pool = focused.Count > 0 && _random.NextDouble() < 0.7 ? focused : words;
+                string word = pool[_random.Next(pool.Count)];
+                if (word == last && words.Count > 1) continue; // no word twice in a row
+                if (line.Length > 0) line.Append(' ');
+                line.Append(word);
+                last = word;
+            }
+            result.Add(line.ToString());
+        }
+        return string.Join("\n", result);
+    }
+
     /// <summary>A pseudo-word like "fjdk" from new and review letters.</summary>
     private string Word(string newChars, string reviewChars, double reviewShare, int length)
     {

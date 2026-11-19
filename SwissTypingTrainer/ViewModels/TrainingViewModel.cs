@@ -113,6 +113,13 @@ public partial class TrainingViewModel : ObservableObject, IKeyboardInputTarget
     /// <summary>The on-screen keyboard with the highlighted next key.</summary>
     public KeyboardViewModel Keyboard { get; }
 
+    /// <summary>Texts wrap at the window edge; code keeps its lines (and scrolls sideways if needed).</summary>
+    public System.Windows.TextWrapping TextWrapping =>
+        _plan.WrapText ? System.Windows.TextWrapping.Wrap : System.Windows.TextWrapping.NoWrap;
+
+    public System.Windows.Controls.ScrollBarVisibility HorizontalScroll =>
+        _plan.WrapText ? System.Windows.Controls.ScrollBarVisibility.Disabled : System.Windows.Controls.ScrollBarVisibility.Auto;
+
     public bool IsLessonMode => _plan.Lesson is not null;
     public bool IsFreeMode => !IsLessonMode;
     public bool HasNextLesson => _plan.HasNextLesson;

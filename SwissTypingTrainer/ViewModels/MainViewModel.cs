@@ -141,29 +141,112 @@ public partial class MainViewModel : ObservableObject
     }
 
     /// <summary>
-    /// Weak-spots mode: 5 drills built from your weakest symbols and combinations,
-    /// mixed with other symbols you know.
+    /// Weak-spots mode: 5 exercises built from your weakest symbols, combinations
+    /// and letters. Symbols become code-like drills, letters become real words.
     /// </summary>
     public void StartWeakSpots()
     {
-        string symbols = _stats.GetWeakSymbols(6);
-        var pairs = _stats.GetWeakPairs(4);
-        if (symbols.Length == 0 && pairs.Count == 0)
-            return; // nothing to train (the statistics screen explains why)
+        var weak = _stats.GetWeakSpots();
+        if (!weak.Any)
+            return; // nothing to train (the screens explain why)
 
         var generator = new ExerciseGenerator();
+        var exercises = new List<Exercise>();
+
+        // Split the 5 exercises: code drills for symbols, word drills for letters.
+        int codeCount = weak.HasCode ? (weak.HasLetters ? 3 : 5) : 0;
+        int letterCount = 5 - codeCount;
+
         string review = _lessons.GetAllSymbols();
-        var exercises = Enumerable.Range(1, 5)
-            .Select(i => new Exercise { Title = $"Schwachstellen {i}", Text = generator.CreateWeakSpotDrill(symbols, pairs, review) })
-            .ToList();
+        for (int i = 0; i < codeCount; i++)
+            exercises.Add(new Exercise { Title = "Symbole", Text = generator.CreateWeakSpotDrill(weak.Symbols, weak.Pairs, review) });
+
+        if (letterCount > 0)
+        {
+            // Words made of letters you know, focused on your weak letters.
+            string allowed = _lessons.GetLearnedLetters(_progress.IsPassed) + weak.Letters;
+            var words = _lessons.Words.FindWords(allowed);
+            var letterDrill = new DrillSettings { Style = "letters", Lines = 3, LineLength = 44, ReviewShare = 0.4 };
+            for (int i = 0; i < letterCount; i++)
+            {
+                string text = words.Count >= LessonService.MinWordsForWordDrill
+                    ? generator.CreateWordDrill(words, weak.Letters, 3, 44)
+                    : generator.CreateDrill(letterDrill, weak.Letters, allowed);
+                exercises.Add(new Exercise { Title = "Buchstaben", Text = text });
+            }
+        }
+
+        for (int i = 0; i < exercises.Count; i++)
+            exercises[i] = new Exercise { Title = $"{exercises[i].Title} {i + 1}", Text = exercises[i].Text };
 
         StartPlan(new TrainingPlan
         {
             Title = "Schwachstellen-Training",
             Exercises = exercises,
             Mode = "Schwachstellen",
-            FocusText = $"Fokus: {Spaced(symbols)} {string.Join(" ", pairs)}".TrimEnd(),
+            FocusText = $"Fokus: {Spaced(weak.Symbols + weak.Letters)} {string.Join(" ", weak.Pairs)}".TrimEnd(),
         });
+    }
+
+    /// <summary>Words mode: real words made only of the letters you have learned.</summary>
+    public void StartWords()
+    {
+        var (letters, words) = GetPracticeWords();
+        if (words.Count == 0) return;
+
+        var generator = new ExerciseGenerator();
+        string focus = _lessons.GetNextLetters(_progress.IsPassed) is { Length: > 0 } next && letters.Contains(next[0])
+            ? next   // the newest letters (when they were added because there were too few words)
+            : "";
+        var exercises = Enumerable.Range(1, 6)
+            .Select(i => new Exercise { Title = $"Wörter {i}", Text = generator.CreateWordDrill(words, focus, 3, 44) })
+            .ToList();
+
+        StartPlan(new TrainingPlan
+        {
+            Title = "Wörter",
+            Exercises = exercises,
+            Mode = "Wörter",
+            FocusText = $"Buchstaben: {Spaced(letters)}",
+        });
+    }
+
+    /// <summary>Texts mode: longer German texts with capitals, umlauts and punctuation.</summary>
+    public void StartTexts()
+    {
+        var texts = new TextService().Texts.OrderBy(_ => Random.Shared.Next()).ToList();
+        if (texts.Count == 0) return;
+
+        StartPlan(new TrainingPlan
+        {
+            Title = "Texte schreiben",
+            Exercises = texts.Select(t => new Exercise { Title = t.Title, Text = t.Text }).ToList(),
+            Mode = "Text",
+            WrapText = true, // long paragraphs wrap like in a text editor
+        });
+    }
+
+    /// <summary>
+    /// Letters for the words mode: those of your passed lessons. If they make
+    /// fewer than 30 words, the letters of the next lesson are added.
+    /// </summary>
+    private (string Letters, List<string> Words) GetPracticeWords()
+    {
+        string letters = _lessons.GetLearnedLetters(_progress.IsPassed);
+        var words = _lessons.Words.FindWords(letters);
+        if (words.Count < 30)
+        {
+            letters += _lessons.GetNextLetters(_progress.IsPassed);
+            words = _lessons.Words.FindWords(letters);
+        }
+        return (letters, words);
+    }
+
+    /// <summary>Text for the Training screen: which letters and how many words.</summary>
+    public string DescribeLearnedLetters()
+    {
+        var (letters, words) = GetPracticeWords();
+        return $"{words.Count} Wörter mit deinen Buchstaben: {Spaced(letters)}";
     }
 
     /// <summary>Opens the training screen with this plan.</summary>

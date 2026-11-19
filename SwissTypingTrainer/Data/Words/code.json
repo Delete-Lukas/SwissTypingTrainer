@@ -1,0 +1,17 @@
+{
+  "id": "code",
+  "title": "Wörter aus dem Code",
+  "words": [
+    "var", "int", "bool", "string", "char", "double", "float", "long", "byte", "void", "null", "true", "false", "new", "this", "base",
+    "class", "struct", "record", "enum", "interface", "namespace", "using", "public", "private", "protected", "internal", "static", "readonly", "const",
+    "if", "else", "for", "foreach", "while", "do", "switch", "case", "default", "break", "continue", "return", "throw", "try", "catch", "finally",
+    "async", "await", "Task", "get", "set", "init", "value", "params", "out", "ref", "is", "as", "in", "and", "or", "not", "typeof", "nameof",
+    "List", "Dictionary", "Array", "Count", "Length", "Add", "Remove", "Clear", "Contains", "IndexOf", "Insert", "Sort", "Reverse",
+    "Where", "Select", "First", "Last", "Any", "All", "Sum", "Max", "Min", "Average", "OrderBy", "GroupBy", "ToList", "ToArray",
+    "Console", "WriteLine", "ReadLine", "Write", "Math", "Random", "DateTime", "TimeSpan", "Guid", "Path", "File", "Directory",
+    "Main", "Program", "Run", "Start", "Stop", "Load", "Save", "Parse", "Format", "Split", "Join", "Trim", "Replace", "Substring",
+    "item", "items", "index", "count", "total", "sum", "result", "values", "name", "text", "list", "data", "user", "id", "key", "map",
+    "button", "window", "view", "model", "service", "engine", "layout", "lesson", "exercise", "settings", "progress", "stats",
+    "debug", "build", "release", "commit", "branch", "merge", "test", "fix", "bug", "feature", "deploy", "server", "client", "query", "cache"
+  ]
+}

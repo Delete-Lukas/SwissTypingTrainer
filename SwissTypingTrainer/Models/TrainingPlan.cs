@@ -17,4 +17,7 @@ public sealed class TrainingPlan
 
     /// <summary>Characters to point out in the subtitle ("Neu: ..." / "Fokus: ..."), optional.</summary>
     public string? FocusText { get; init; }
+
+    /// <summary>true for prose texts: long lines wrap at the window edge (code never wraps).</summary>
+    public bool WrapText { get; init; }
 }

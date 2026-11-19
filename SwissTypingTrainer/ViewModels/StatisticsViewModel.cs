@@ -123,17 +123,24 @@ public partial class StatisticsViewModel : ObservableObject
             .ToList();
 
         // Weak spots
-        HasEnoughData = _stats.TotalAttempts >= MinAttemptsForWeakSpots;
-        string symbols = _stats.GetWeakSymbols(6);
-        var pairs = _stats.GetWeakPairs(4);
-        WeakSpotsText = !HasEnoughData
-            ? $"Noch zu wenig Daten – tippe zuerst mindestens {MinAttemptsForWeakSpots} Zeichen (bisher {_stats.TotalAttempts})."
-            : symbols.Length == 0 && pairs.Count == 0
-                ? "Keine deutlichen Schwachstellen bei Symbolen gefunden – super! Mach die Symbol-Lektionen, um mehr Daten zu sammeln."
-                : $"Schwächste Symbole: {string.Join(" ", symbols.ToCharArray())}" +
-                  (pairs.Count > 0 ? $"   ·   Kombinationen: {string.Join("  ", pairs)}" : "");
+        (HasEnoughData, WeakSpotsText) = DescribeWeakSpots(_stats);
 
         UpdateHeatmap();
+    }
+
+    /// <summary>
+    /// Can the weak-spots mode start, and the text explaining why (not). Used here and on the
+    /// Training screen, so both always say the same.
+    /// </summary>
+    public static (bool CanStart, string Text) DescribeWeakSpots(StatsService stats)
+    {
+        if (stats.TotalAttempts < MinAttemptsForWeakSpots)
+            return (false, $"Verfügbar ab {MinAttemptsForWeakSpots} getippten Zeichen (bisher {stats.TotalAttempts}).");
+
+        var weak = stats.GetWeakSpots();
+        return weak.Any
+            ? (true, $"Deine Schwachstellen – {weak.Describe()}")
+            : (false, "Keine deutlichen Schwachstellen gefunden – sehr gut! Tippe weiter, dann wird die Auswertung genauer.");
     }
 
     private void UpdateHeatmap()

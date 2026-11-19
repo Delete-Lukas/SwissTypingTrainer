@@ -10,5 +10,5 @@
     { "title": "Wechsel", "text": "fj dk sl aö fj dk sl aö\njf kd ls öa jf kd ls öa" },
     { "title": "Erste Wörter", "text": "das lass falls kalk all fall ja\nsalsa dass las fad als alle" }
   ],
-  "drills": { "style": "letters", "count": 4, "lines": 2, "lineLength": 40, "reviewShare": 0 }
+  "drills": { "style": "words", "count": 4, "lines": 2, "lineLength": 40, "reviewShare": 0 }
 }

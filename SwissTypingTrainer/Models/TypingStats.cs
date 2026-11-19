@@ -48,5 +48,23 @@ public sealed class KeyStat
     }
 }
 
+/// <summary>Your weak spots: symbols, symbol combinations (e.g. "){") and letters.</summary>
+public sealed record WeakSpots(string Symbols, IReadOnlyList<string> Pairs, string Letters)
+{
+    public bool HasCode => Symbols.Length > 0 || Pairs.Count > 0;
+    public bool HasLetters => Letters.Length > 0;
+    public bool Any => HasCode || HasLetters;
+
+    /// <summary>"{ ^ )  ·  ){  [{  ·  f j" for the screens.</summary>
+    public string Describe()
+    {
+        var parts = new List<string>();
+        if (Symbols.Length > 0) parts.Add($"Symbole: {string.Join(" ", Symbols.ToCharArray())}");
+        if (Pairs.Count > 0) parts.Add($"Kombinationen: {string.Join("  ", Pairs)}");
+        if (Letters.Length > 0) parts.Add($"Buchstaben: {string.Join(" ", Letters.ToCharArray())}");
+        return string.Join("   ·   ", parts);
+    }
+}
+
 /// <summary>Accuracy and speed for one category ("AltGr-Symbole: 82 %").</summary>
 public sealed record CategoryStat(CharCategory Category, KeyStat Stat);

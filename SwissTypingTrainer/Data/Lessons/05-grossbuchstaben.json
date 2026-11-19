@@ -10,5 +10,5 @@
     { "title": "Orte", "text": "Bern Zürich Genf Basel Luzern Thun\nWinterthur Chur Aarau Sion" },
     { "title": "Wörter aus C#", "text": "Console String List Main Program\nTask Item Count Value Name" }
   ],
-  "drills": { "style": "capitals", "count": 4, "lines": 2, "lineLength": 42 }
+  "drills": { "style": "words", "count": 4, "lines": 2, "lineLength": 42 }
 }

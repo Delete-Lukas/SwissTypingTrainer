@@ -11,5 +11,5 @@
     { "title": "Französisch", "text": "// Café à la carte, Crème, Genève\nstring s = \"Zürich, Bümpliz, Sèvres\";" },
     { "title": "Sätze", "text": "Öffne die Datei, wähle die Grösse\nund prüfe die Überschrift." }
   ],
-  "drills": { "style": "letters", "count": 3, "lines": 2, "lineLength": 40, "reviewShare": 0.6 }
+  "drills": { "style": "words", "count": 3, "lines": 2, "lineLength": 40, "reviewShare": 0.6 }
 }

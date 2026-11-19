@@ -28,12 +28,18 @@ public sealed class LessonService
 
     private readonly List<Lesson> _lessons;
     private readonly SnippetService _snippets;
+    private readonly WordService _words;
+
+    /// <summary>A "words" drill needs at least this many different words, otherwise it uses made-up words.</summary>
+    public const int MinWordsForWordDrill = 8;
 
     /// <param name="folder">Where the lesson files are. Default: Data\Lessons next to the .exe.</param>
     /// <param name="snippets">Source for "snippets" drills (default: Data\Snippets).</param>
-    public LessonService(string? folder = null, SnippetService? snippets = null)
+    /// <param name="words">Source for "words" drills (default: Data\Words).</param>
+    public LessonService(string? folder = null, SnippetService? snippets = null, WordService? words = null)
     {
         _snippets = snippets ?? new SnippetService();
+        _words = words ?? new WordService();
         folder ??= Path.Combine(AppContext.BaseDirectory, "Data", "Lessons");
         _lessons = Directory.Exists(folder)
             ? Directory.GetFiles(folder, "*.json")
@@ -75,13 +81,43 @@ public sealed class LessonService
             .Select(e => new Exercise { Title = e.Title, Text = e.Text })
             .ToList();
 
-        if (lesson.Drills is { Style: "snippets" } snippetDrills)
+        if (lesson.Drills is null)
+            return exercises;
+
+        var generator = new ExerciseGenerator(random);
+        var drills = lesson.Drills;
+
+        if (drills.Style == "snippets")
         {
-            exercises.AddRange(CreateSnippetDrills(snippetDrills, new ExerciseGenerator(random)));
+            exercises.AddRange(CreateSnippetDrills(drills, generator));
+            return exercises;
         }
-        else if (lesson.Drills is { } drills)
+
+        if (drills.Style == "words")
         {
-            var generator = new ExerciseGenerator(random);
+            // Real words made only of the letters of this and earlier lessons.
+            string allowed = lesson.NewCharacters + GetReviewCharacters(lesson, symbolsOnly: false);
+            var words = _words.FindWords(allowed);
+            if (words.Count >= MinWordsForWordDrill)
+            {
+                for (int i = 0; i < drills.Count; i++)
+                    exercises.Add(new Exercise
+                    {
+                        Title = $"Wörter {i + 1}",
+                        Text = generator.CreateWordDrill(words, lesson.NewCharacters, drills.Lines, drills.LineLength),
+                    });
+                return exercises;
+            }
+
+            // Too few real words with these letters: use made-up words instead.
+            drills = new DrillSettings
+            {
+                Style = lesson.NewCharacters.Any(char.IsUpper) ? "capitals" : "letters",
+                Count = drills.Count, Lines = drills.Lines, LineLength = drills.LineLength, ReviewShare = drills.ReviewShare,
+            };
+        }
+
+        {
             string review = drills.Style switch
             {
                 "symbols" or "tokens" => GetReviewCharacters(lesson, symbolsOnly: true),
@@ -102,6 +138,25 @@ public sealed class LessonService
         }
         return exercises;
     }
+
+    /// <summary>
+    /// The letters you have learned: those of all passed lessons (at least lesson 1).
+    /// isPassed tells whether a lesson number is passed.
+    /// </summary>
+    public string GetLearnedLetters(Func<int, bool> isPassed)
+    {
+        var letters = _lessons.Where(l => isPassed(l.Number)).SelectMany(l => l.NewCharacters).Where(char.IsLetter).ToList();
+        if (letters.Count == 0 && _lessons.Count > 0)
+            letters = _lessons[0].NewCharacters.Where(char.IsLetter).ToList();
+        return new string(letters.Distinct().ToArray());
+    }
+
+    /// <summary>The letters of the first lesson you haven't passed yet ("" if all are passed).</summary>
+    public string GetNextLetters(Func<int, bool> isPassed) =>
+        new(_lessons.FirstOrDefault(l => !isPassed(l.Number) && l.NewCharacters.Any(char.IsLetter))?
+            .NewCharacters.Where(char.IsLetter).ToArray() ?? Array.Empty<char>());
+
+    public WordService Words => _words;
 
     /// <summary>Timed drills made of random code snippets (speed training).</summary>
     private IEnumerable<Exercise> CreateSnippetDrills(DrillSettings drills, ExerciseGenerator generator)

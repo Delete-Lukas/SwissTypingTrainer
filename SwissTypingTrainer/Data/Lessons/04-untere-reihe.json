@@ -10,5 +10,5 @@
     { "title": "Wörter", "text": "mit von bei man neben nach mein ein\nbitte wenn doch mix boxen nicht" },
     { "title": "Sätze", "text": "ich bin ein mensch der code tippt\nmein computer kann schnell rechnen" }
   ],
-  "drills": { "style": "letters", "count": 4, "lines": 2, "lineLength": 42, "reviewShare": 0.4 }
+  "drills": { "style": "words", "count": 4, "lines": 2, "lineLength": 42, "reviewShare": 0.4 }
 }
